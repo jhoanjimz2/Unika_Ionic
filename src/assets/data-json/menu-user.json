@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Earn",
+    "children": [
+      {
+        "icon": "unika-community",
+        "name": "Community",
+        "redirectTo": "tabs/community",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      }
+    ],
+    "visible": true
+  },
+  {
+    "title": "Finance",
+    "children": [
+      {
+        "icon": "unika-wallet",
+        "name": "Wallet",
+        "redirectTo": "tabs/wallet",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      },
+      {
+        "icon": "unika-card",
+        "name": "Cards",
+        "redirectTo": "pages/bank-card/list",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      },
+      {
+        "icon": "unika-museum",
+        "name": "Bank accounts",
+        "redirectTo": "pages/bank-account/list",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      }
+    ],
+    "visible": true
+  },
+  {
+    "title": "Personal data",
+    "children": [
+      {
+        "icon": "unika-id-card",
+        "name": "Your identity",
+        "redirectTo": "pages/profile/identity",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      },
+      {
+        "icon": "unika-id-card",
+        "name": "Verify identity",
+        "redirectTo": "pages/profile/identity-verification",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      },
+      {
+        "icon": "call",
+        "name": "Contact information",
+        "redirectTo": "pages/profile/contact",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      },
+      {
+        "icon": "unika-security",
+        "name": "Security",
+        "redirectTo": "pages/profile/security-account",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true
+      }
+    ],
+    "visible": true
+  },
+  {
+    "title": "Other",
+    "children": [
+      {
+        "icon": "alert-circle",
+        "name": "Terms and Conditions",
+        "redirectTo": "",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true,
+        "action": "goToPageTermsCond"
+      },
+      {
+        "icon": "backspace",
+        "name": "Delete account",
+        "redirectTo": "",
+        "navType": "forward",
+        "queryParams": {},
+        "visible": true,
+        "action": "goToPageCancelAccount"
+      }
+    ],
+    "visible": true
+  }
+]

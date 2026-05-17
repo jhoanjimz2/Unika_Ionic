@@ -1,0 +1,69 @@
+<app-header [profile]="true" [community]="true"></app-header>
+<ion-content>
+  <section class="w-full p-[1.5rem] flex flex-col gap-4">
+    <app-invite-card></app-invite-card>
+
+    <div
+      *ngFor="let community of communities; index as i"
+      (click)="modalDetail(community.countryCode)"
+      class="w-full p-4 bg-white rounded-[.938rem] shadow-md flex flex-row"
+    >
+      <div class="w-full flex flex-col gap-2 justify-between items-start">
+        <div class="flex flex-row gap-4 w-full items-center">
+          <img
+            src="https://flagcdn.com/h40/{{ community.countryCode | lowercase }}.png"
+            alt="Flag"
+            class="h-8 w-auto object-contain rounded-md"
+          />
+          <div class="flex flex-col">
+            <label class="font-semibold text-[#000000] text-[0.75rem]"
+              >Community</label
+            >
+            <label class="font-bold text-vinotinto text-[0.938rem]"
+              >{{ community.country }}</label
+            >
+          </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center justify-start">
+          <ion-icon
+            class="w-[48px] h-[36px] text-[#d9d3ce]"
+            name="person"
+          ></ion-icon>
+          <div class="flex flex-col">
+            <label class="font-semibold text-[#000000] text-[0.75rem]"
+              >Membri totali</label
+            >
+            <label class="font-bold text-vinotinto text-[0.938rem]"
+              >{{ community.totalMenbers }}</label
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col justify-between items-end">
+        <div class="w-full flex flex-row gap-2 items-center justify-end">
+          <label class="font-semibold text-[#000000] text-[0.75rem]"
+            >Il tuo guadagno</label
+          >
+          <ion-icon
+            (click)="community.showAtm = !community.showAtm"
+            [name]="community.showAtm ? 'eye-off-outline' : 'eye-outline'"
+          >
+          </ion-icon>
+        </div>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ community.showAtm ? (community.atm | formattNumber) : '******' }}
+          ATM/€
+        </label>
+        <button
+          [ngClass]="{'!bg-[#d9d3ce]': community.totalMenbers === 1}"
+          class="w-[9.375rem] h-[1.438rem] rounded-[0.938rem] bg-[#28be1d] text-white text-center text-[0.875rem]"
+        >
+          {{(community.totalMenbers > 1 ? "community attiva" : "community non
+          attiva")}}
+        </button>
+      </div>
+    </div>
+  </section>
+</ion-content>

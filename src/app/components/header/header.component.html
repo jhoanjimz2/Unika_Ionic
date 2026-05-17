@@ -1,0 +1,21 @@
+<ion-header class="header-safe-area" [ngClass]="{ 'ion-no-border': !border }" mode="md">
+  <div class="grid grid-cols-2 px-[1rem] bg-white">
+    <div class="col-span-1 flex flex-row justify-start items-center h-[5rem]">
+      <ion-button (click)="back()" *ngIf="backIcon">
+        <ion-icon class="text-blanco" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+      <ion-icon *ngIf="logo" class="w-[7rem] h-[5rem]" name="unika-logo"></ion-icon>
+    </div>
+
+    <div class="col-span-1 flex flex-row items-center justify-end gap-6">
+      <ion-icon *ngIf="search" class="w-[1.5rem] h-[1.5rem] text-black" name="search-outline"></ion-icon>
+      <ion-icon *ngIf="notification" class="w-[1.5rem] h-[1.5rem] text-black" name="notifications-outline"></ion-icon>
+      <ion-icon *ngIf="community" (click)="goCommunity()" class="w-[1.5rem] h-[1.5rem] text-black" name="unika-community"></ion-icon>
+      <ion-menu-toggle>
+        <ion-avatar *ngIf="profile" class="w-[2.5rem] h-[2.5rem]">
+          <img class="object-cover rounded-full w-[2.5rem] h-[2.5rem]" [src]="(user.profile?.profilePictureUrlFile! | image)" />
+        </ion-avatar>
+      </ion-menu-toggle>
+    </div>
+  </div>
+</ion-header>

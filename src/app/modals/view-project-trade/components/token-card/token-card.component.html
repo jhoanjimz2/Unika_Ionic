@@ -1,0 +1,50 @@
+<div class="token-card-wrapper">
+  <div class="token-card">
+
+    <!-- FILA 1: logo + nombre + cambio 24h -->
+    <div class="token-card__top-row">
+      <div class="token-card__avatar">
+        <img
+          [src]="tokenLogo"
+          class="token-card__avatar-img"
+          alt="Token avatar"
+          (error)="$any($event.target).src='https://placehold.co/40x40?text=?'">
+      </div>
+
+      <div class="token-card__content">
+        <div class="token-card__header">
+          <span class="token-card__title">{{ tokenName }}</span>
+          <div class="token-card__change">
+            <span class="token-card__change-label">LAST 24H</span>
+            <span
+              class="token-card__change-value"
+              [ngClass]="changeClass">
+              <ion-icon
+                class="token-card__change-icon"
+                [name]="changeIcon">
+              </ion-icon>
+              {{ percentageDisplay }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILA 2: stats en ancho completo -->
+    <div class="token-card__stats">
+      <div class="token-card__stat">
+        <span class="token-card__stat-label">YOUR TOKEN</span>
+        <span class="token-card__stat-value">{{ userTokens | formattNumber:5 }}</span>
+      </div>
+      <div class="token-card__stat">
+        <span class="token-card__stat-label">YOUR TOKEN VALUE €/ATM</span>
+        <span class="token-card__stat-value">{{ userTokenValue | formattNumber:0 }}</span>
+      </div>
+      <div class="token-card__stat">
+        <span class="token-card__stat-label">TOKEN SUPPLY</span>
+        <span class="token-card__stat-value">{{ tokenSupply | formattNumber:5 }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

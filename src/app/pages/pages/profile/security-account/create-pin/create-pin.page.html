@@ -1,0 +1,194 @@
+<app-header
+  [backIcon]="true"
+  [border]="true"
+  *ngIf="!changePinSuccess"
+></app-header>
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    <ion-card *ngIf="!changePinSuccess; else success">
+      <div>
+        <ion-card-header>
+          <ion-text>
+            <span class="main-container--f-z-18 main-container--f-w-b"
+              >Crea un nuovo PIN</span
+            >
+            <br />
+            <br />
+            <span class="main-container--f-z-14"
+              >Abbiamo verificato il tuo numero. Ora puoi creare un nuovo PIN formato da</span
+            >
+            <span class="main-container--f-z-14 main-container--f-w-b"
+              >5 NUMERI</span
+            >
+          </ion-text>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="main-container__form-pin">
+            <form [formGroup]="formPin" (ngSubmit)="createPin()">
+              <ion-label class="main-container--f-z-12">
+                Crea il tuo PIN di
+                <span class="main-container--f-w-b"
+                  >5 numeri</span
+                >
+              </ion-label>
+              <div class="main-container__form-pin__code">
+                <div class="main-container__form-pin__input">
+                  <input
+                    #code1
+                    (keyup)="inputCode(1)"
+                    formControlName="code1"
+                    name="code1"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!showPassword ? 'password' : 'tel'"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #code2
+                    (keyup)="inputCode(2)"
+                    formControlName="code2"
+                    name="code2"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!showPassword ? 'password' : 'tel'"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #code3
+                    (keyup)="inputCode(3)"
+                    formControlName="code3"
+                    name="code3"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!showPassword ? 'password' : 'tel'"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #code4
+                    (keyup)="inputCode(4)"
+                    formControlName="code4"
+                    name="code4"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!showPassword ? 'password' : 'tel'"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #code5
+                    formControlName="code5"
+                    name="code5"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!showPassword ? 'password' : 'text'"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div
+                  class="main-container__form-pin__input main-container__form-pin__icon"
+                >
+                  <ion-icon
+                    (click)="showPassword = !showPassword"
+                    [name]="showPassword ? 'eye-off' : 'eye-outline'"
+                  ></ion-icon>
+                </div>
+              </div>
+
+              <br />
+              <ion-label class="main-container--f-z-12">
+                Ripeti il PIN
+              </ion-label>
+              <div class="main-container__form-pin__code">
+                <div class="main-container__form-pin__input">
+                  <input
+                    #rcode1
+                    (keyup)="inputRcode(1)"
+                    formControlName="rcode1"
+                    name="rcode1"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!rshowPassword ? 'password' : 'tel'"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #rcode2
+                    (keyup)="inputRcode(2)"
+                    formControlName="rcode2"
+                    name="rcode2"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!rshowPassword ? 'password' : 'tel'"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #rcode3
+                    (keyup)="inputRcode(3)"
+                    formControlName="rcode3"
+                    name="rcode3"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!rshowPassword ? 'password' : 'tel'"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #rcode4
+                    (keyup)="inputRcode(4)"
+                    formControlName="rcode4"
+                    name="rcode4"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!rshowPassword ? 'password' : 'tel'"
+                  />
+                </div>
+                <div class="main-container__form-pin__input">
+                  <input
+                    #rcode5
+                    formControlName="rcode5"
+                    name="rcode5"
+                    mask="0"
+                    autocomplete="off"
+                    [type]="!rshowPassword ? 'password' : 'text'"
+                  />
+                </div>
+                <div
+                  class="main-container__form-pin__input main-container__form-pin__icon"
+                >
+                  <ion-icon
+                    (click)="rshowPassword = !rshowPassword"
+                    [name]="rshowPassword ? 'eye-off' : 'eye-outline'"
+                  ></ion-icon>
+                </div>
+              </div>
+
+              <div class="main-container__form-pin__btn center-item">
+                <ion-button
+                  class="main-container--m-t-150"
+                  type="submit"
+                  [disabled]="formPin.invalid"
+                  expand="block"
+                  color="success"
+                >
+                  Cambia PIN
+                </ion-button>
+              </div>
+            </form>
+          </div>
+        </ion-card-content>
+      </div>
+    </ion-card>
+
+    <ng-template #success>
+      <app-change-pin-success></app-change-pin-success>
+    </ng-template>
+  </div>
+</ion-content>

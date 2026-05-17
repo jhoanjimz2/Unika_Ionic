@@ -1,0 +1,70 @@
+.order-item {
+  width: 100%;
+  padding: 0.3125rem; // 5px
+  border: 1px solid;
+  border-radius: 0.5rem; // 8px
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem; // 8px
+  background-color: white;
+
+  &--buy {
+    border-color: #0B9C28;
+  }
+
+  &--sell {
+    border-color: #B70000;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__avatar-img {
+    width: 2.625rem; // 42px
+    height: 2.625rem; // 42px
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-size: 0.875rem; // 14px (aumentado de 12px)
+    font-weight: 500;
+  }
+
+  &__value {
+    font-size: 0.875rem; // 14px (aumentado de 12px)
+    font-weight: 500;
+  }
+
+  &__change {
+    font-size: 0.875rem; // 14px (aumentado de 12px)
+    font-weight: 700;
+
+    &--positive {
+      color: #00BE26;
+    }
+
+    &--negative {
+      color: #B70000;
+    }
+  }
+}

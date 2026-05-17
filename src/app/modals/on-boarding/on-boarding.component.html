@@ -1,0 +1,69 @@
+<ion-content>
+
+
+
+  <section class="w-full h-full flex flex-col justify-between p-[1.5rem]">
+
+    <section class="flex flex-row">
+      <button (click)="swiperPrev(swiperOnBoarding)" class="button-back-salta mr-auto" *ngIf="initCheck">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <button (click)="salir()" class="button-back-salta ml-auto">Salta</button>
+    </section>
+
+
+    <div class="w-full h-full" *ngIf="!initCheck">
+      <div class="h-full flex flex-col justify-between pb-[3.25rem]">
+        <section class="h-full flex items-center justify-center animate__animated animate__zoomInDown">
+          <img
+            class="image-logo"
+            [src]="init.image"
+          >
+        </section>
+        <section class="flex flex-col gap-2">
+          <span class="title">{{init.title}}</span>
+          <span class="sub-title">{{init.description}}</span>
+        </section>
+      </div>
+    </div>
+
+    <swiper-container
+      hidden
+      #swiperOnBoarding
+      class="w-full h-full pagination-swiper-line"
+      (swiperslidechange)="onSlideChange($event)"
+    >
+      <swiper-slide class="h-full flex flex-col justify-between pb-[3.25rem]" *ngFor="let slide of slides">
+        <section class="h-full flex items-center justify-center">
+          <img class="image-logo animate animate__zoomInDown" [src]="slide.image">
+        </section>
+        <section class="flex flex-col gap-2">
+          <span class="title">{{slide.title}}</span>
+          <span class="sub-title">{{slide.description}}</span>
+        </section>
+      </swiper-slide>
+    </swiper-container>
+
+
+
+    <section class="flex flex-col gap-2">
+      <button
+        *ngIf="slides.length - 1 !== slideIndex"
+        (click)="!initCheck ? inicia() : nextSlide(swiperOnBoarding)"
+        class="button-one"
+        >{{ !initCheck ? "Inizia" : "Avanti" }}</button>
+      <button
+        *ngIf="slides.length - 1 !== slideIndex"
+        (click)="salir()"
+        class="button-two">Entra</button>
+
+      <button
+        *ngIf="slides.length - 1 === slideIndex"
+        (click)="salir()"
+        class="button-one">Entra in Unika</button>
+    </section>
+  </section>
+
+
+
+</ion-content>

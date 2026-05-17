@@ -1,0 +1,13 @@
+<section class="w-full flex flex-col gap-2">
+  <app-token-card
+    *ngFor="let project of allProjectsStages | filterProjects:filterList"
+    [project]="project"
+    [buttons]="buttons">
+  </app-token-card>
+  <button
+    (click)="goAll()"
+    *ngIf="showButtonAll"
+    class="bg-negro mt-[1rem] m-auto text-white font-semibold text-[1rem] py-3 w-[50%] rounded-xl shadow">
+    View all
+  </button>
+</section>

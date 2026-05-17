@@ -1,0 +1,14 @@
+<div class="w-full rounded-xl overflow-hidden" [ngStyle]="{ height: height }">
+  <div *ngIf="!locationAvailable" class="h-full flex justify-center items-center font-bold p-4 text-xl text-gray-500">
+    <ion-label>{{ 'Posizione non disponibile' }}</ion-label>
+  </div>
+
+  <google-map
+    *ngIf="locationAvailable"
+    [height]="height"
+    width="100%"
+    [center]="center"
+    [zoom]="zoom"
+    [options]="options"
+  ></google-map>
+</div>

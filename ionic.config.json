@@ -1,0 +1,7 @@
+{
+  "name": "unika",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

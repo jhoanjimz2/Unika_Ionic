@@ -1,0 +1,29 @@
+<!-- exchange.component.html -->
+<app-header
+  [border]="true"
+  [backIcon]="true"
+  [modalDismiss]="true">
+</app-header>
+
+<ion-content>
+  <div class="exchange">
+    <app-tabs
+      [activeTab]="activeTab"
+      (tabChange)="onTabChange($event)">
+    </app-tabs>
+
+    <app-trade
+      [hidden]="activeTab != 'trade'"
+      (action)="action($event)"
+    ></app-trade>
+    <app-your-orders [hidden]="activeTab != 'orders'"></app-your-orders>
+
+    <!-- Placeholder para otros tabs -->
+    <div *ngIf="activeTab === 'analytics'" class="exchange__placeholder">
+      Analytics content coming soon...
+    </div>
+    <div *ngIf="activeTab === 'info'" class="exchange__placeholder">
+      Info content coming soon...
+    </div>
+  </div>
+</ion-content>

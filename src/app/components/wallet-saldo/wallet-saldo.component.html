@@ -1,0 +1,87 @@
+<card class="wallet-saldo">
+  <div class="wallet-saldo__card">
+    <div class="wallet-saldo__label-row">
+      <label class="wallet-saldo__label">ATMs available</label>
+    </div>
+
+    <div class="wallet-saldo__balance-row">
+      <label class="wallet-saldo__balance">
+        {{ showSaldoAtm ? (walletAtm.balance! | formattNumber) : "*****" }}
+      </label>
+      <ion-icon
+        [name]="showSaldoAtm ? 'eye-outline' : 'eye-off-outline'"
+        class="wallet-saldo__toggle-icon"
+        (click)="toggleSaldoAtm()">
+      </ion-icon>
+    </div>
+
+    <label class="wallet-saldo__balance-euro">
+      {{ showSaldoAtm ? (walletAtm.balance! | formattNumber) + " €" : "*****" }}
+    </label>
+
+    <label class="wallet-saldo__exchange-rate">1 ATM = 1 €</label>
+
+    <div class="wallet-saldo__update-row">
+      <div class="wallet-saldo__update-info">{{ getFormattedDate() }}</div>
+      <button
+        class="wallet-saldo__reload-btn"
+        (click)="reloadData()"
+        title="Reload data">
+        <ion-icon name="reload-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="wallet-saldo__button-wrapper">
+      <ion-button
+        (click)="modalOptionsRecharge()"
+        size="small"
+        class="wallet-saldo__add-btn">
+        +add ATM
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="wallet-saldo__card">
+    <div class="wallet-saldo__label-row">
+      <label class="wallet-saldo__label">NIK available</label>
+    </div>
+
+    <div class="wallet-saldo__balance-row">
+      <label class="wallet-saldo__balance">
+        {{ showSaldoNik ? (tokenNiks.tokensAmount ?? 0 | formattNumber:5) : "*****" }}
+      </label>
+      <ion-icon
+        [name]="showSaldoNik ? 'eye-outline' : 'eye-off-outline'"
+        class="wallet-saldo__toggle-icon"
+        (click)="toggleSaldoToken()">
+      </ion-icon>
+    </div>
+
+    <label class="wallet-saldo__balance-euro">
+      {{ showSaldoNik ? (tokenNiks.tokensBalance ?? 0 | formattNumber:5) + " €" : "*****" }}
+    </label>
+
+    <label class="wallet-saldo__exchange-rate">
+      1 NIK = {{ tokenNiks.price ?? 0 | formattNumber:5 }} €/ATM
+    </label>
+
+    <div class="wallet-saldo__update-row">
+      <div class="wallet-saldo__update-info">{{ getFormattedDate() }}</div>
+      <button
+        class="wallet-saldo__reload-btn"
+        (click)="reloadData()"
+        title="Reload data">
+        <ion-icon name="reload-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="wallet-saldo__button-wrapper">
+      <ion-button
+        (click)="modalBuyNik()"
+        size="small"
+        class="wallet-saldo__add-btn">
+        +add NIK
+      </ion-button>
+    </div>
+  </div>
+</card>

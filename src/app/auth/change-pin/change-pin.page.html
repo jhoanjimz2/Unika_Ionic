@@ -1,0 +1,131 @@
+<app-header
+  [profile]="false"
+  [backIcon]="true"
+  [urlBack]="'/login'"
+>
+</app-header>
+<ion-content>
+  <div class="w-full h-full flex flex-col justify-between" *ngIf="!codeCheck && !changeSucces">
+    <div class="w-full h-full px-[1rem] gap-[2rem] flex flex-col">
+      <span></span>
+      <div class="flex flex-col gap-[1rem] w-full text-center">
+        <h2 class="text-[1.875rem]">Recupera</h2>
+        <h1 class="text-[2.438rem] font-bold text-black">il tuo PIN</h1>
+        <p class="text-[.938rem]">Inserisci il tuo numero di telefono per <br> continuare</p>
+      </div>
+
+      <form [formGroup]="formCheckPhone" id="formCheckPhone" (ngSubmit)="phoneCheckFuntion()" autocomplete="off" class="w-full">
+        <ion-grid class="!p-0 !px-[.8rem]">
+          <ion-row>
+            <label>Phone number</label>
+          </ion-row>
+          <ion-row class="!p-0 items-center border border-[#DDE5E9] rounded-lg overflow-hidden w-full">
+            <ion-col size="4.5" class="!p-0 border-r border-[#DDE5E9]">
+              <img src="https://flagcdn.com/h40/{{ codeCountry | lowercase }}.png" class="h-[1.063rem] w-[1.688rem] absolute top-1/2 left-[.5rem] -translate-y-1/2"/>
+              <ion-select
+                interface="popover"
+                toggleIcon="caret-down-outline"
+                formControlName="phonePrefix"
+                placeholder="Paese"
+                name="phonePrefix"
+                class="!min-h-[3.5rem] pl-[2.5rem]"
+                (ionChange)="getCountryCode(formCheckPhone.controls['phonePrefix'].value)">
+                <ion-select-option *ngFor="let country of countries" [value]="country.phonePrefix">
+                  {{ country.phonePrefix }} {{ country.code }}
+                </ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="7.5" class="!p-0">
+              <input
+              type="number"
+              formControlName="phone"
+              name="phone"
+              placeholder="Phone number"
+              class="w-full px-3 py-2 outline-none"
+              />
+            </ion-col>
+          </ion-row>
+          <ion-row class="pt-4" *ngIf="phoneCheck">
+            <ion-col class="p-0">
+              <label class="text-[#1d0f01]">Codice di verifica</label>
+              <div class="grid grid-cols-6 gap-2 w-full">
+                <ng-container formArrayName="pin">
+                  <input
+                    *ngFor="let ctrl of pinControls.controls; let i = index"
+                    #pinInput
+                    [formControlName]="i"
+                    type="text"
+                    maxlength="1"
+                    class="
+                      col-span-1 h-[4rem] rounded-[0.75rem] text-center text-[1.5rem] font-bold
+                      border-solid border-[.063rem] border-[#919191]
+                    "
+                    (input)="onInput($event, i)"
+                    (keydown)="onKeyDown($event, i)"
+                  />
+                </ng-container>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row class="pt-4" *ngIf="phoneCheck">
+            <ion-col class="p-0">
+              <label class="text-[#1d0f01] block text-center">Valido per</label>
+              <div class="flex items-center justify-center relative mt-2">
+                <circle-progress
+                  [percent]="percent"
+                  [radius]="30"
+                  [outerStrokeWidth]="5"
+                  [innerStrokeWidth]="0"
+                  [outerStrokeColor]="'#B70000'"
+                  [innerStrokeColor]="'#B70000'"
+                  [animation]="true"
+                  [animationDuration]="1"
+                  [showTitle]="false"
+                  [showUnits]="false"
+                  [showSubtitle]="false"
+                  [showInnerStroke]="false"
+                  [showBackground]="false"
+                ></circle-progress>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-lg font-semibold">
+                  {{ minutes }}:{{ seconds }}
+                </div>
+              </div>
+              <div class="mx-auto mt-2 w-[90%] border-b border-solid border-[#b9bfc1]"></div>
+            </ion-col>
+          </ion-row>
+          <ion-row *ngIf="phoneCheck">
+            <ion-col class="text-center">
+              <label class="block">Non hai ricevuto il codice?</label>
+              <label class="block font-bold text-vinotinto">Clicca qui per riceverne un'altro</label>
+              <label class="text-[#727272] text-[2.563rem]" (click)="getCode()">{{ pinCount }}/6</label>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </form>
+    </div>
+
+    <div class="w-full px-[1.8rem] py-[2rem]">
+      <button
+        type="submit" form="formCheckPhone"
+        [disabled]="!formCheckPhone.valid"
+        [ngClass]="!formCheckPhone.valid ? 'text-vinotinto bg-white' : 'bg-vinotinto text-white'"
+        class="border-vinotinto text-[1.2rem] w-full h-[3.795rem] rounded-[1.75rem] border-[.1rem] border-solid">
+        {{'Verify'}}
+      </button>
+    </div>
+
+
+  </div>
+
+
+  <app-change-pin-password class="w-full h-full" (changePin)="createPin($event)" *ngIf="codeCheck && !changeSucces">
+  </app-change-pin-password>
+
+  <app-change-success class="w-full h-full" *ngIf="changeSucces">
+  </app-change-success>
+
+
+
+
+
+</ion-content>

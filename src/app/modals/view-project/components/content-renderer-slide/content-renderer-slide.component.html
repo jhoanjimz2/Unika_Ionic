@@ -1,0 +1,62 @@
+<div class="content-container">
+  @for (section of sections; track $index) {
+    <div class="section mb-6">
+      @if (section.img) {
+        <div class="mb-4">
+          <img
+          [src]="section.img"
+          [alt]="section.title"
+          class="w-full h-[14.4375rem] object-cover rounded-[1rem]"
+          />
+        </div>
+      }
+      @switch (level) {
+        @case (1) {
+          <h1 class="text-2xl font-bold mb-3 text-negro">{{ section.title }}</h1>
+        }
+        @case (2) {
+          <h2 class="text-xl font-semibold mb-2 text-negro">{{ section.title }}</h2>
+        }
+        @case (3) {
+          <h3 class="text-lg font-semibold mb-2 text-negro">{{ section.title }}</h3>
+        }
+        @default {
+          <h4 class="text-base font-medium mb-2 text-negro">{{ section.title }}</h4>
+        }
+      }
+      @if (section.grafic) {
+        <p class="text-base text-negro leading-relaxed mb-4">
+          GRAFICA
+        </p>
+      }
+      @if (section.parrafo) {
+        <p class="text-base text-negro leading-relaxed mb-4">
+          {{ section.parrafo }}
+        </p>
+      }
+      @if (section.sections && section.sections.length > 0) {
+        <div class="slides-wrapper">
+          @for (child of section.sections; track $index) {
+            <div class="slide-item">
+              @if (child.img) {
+                <div class="mb-4">
+                  <img
+                  [src]="child.img"
+                  [alt]="child.title"
+                  class="w-full h-[10.4375rem] object-cover rounded-[1rem]"
+                  />
+                </div>
+              }
+              <h3 class="text-lg font-semibold mb-2 text-negro">{{ child.title }}</h3>
+              @if (child.parrafo) {
+                <p class="text-base text-negro leading-relaxed">
+                  {{ child.parrafo }}
+                </p>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

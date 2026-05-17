@@ -1,0 +1,35 @@
+<app-menu></app-menu>
+<ion-tabs id="main-content">
+
+
+  <div class="floating-transfer-btn" (click)="exchange()">
+    <ion-icon name="unika-arrows"></ion-icon>
+  </div>
+
+  <ion-tab-bar slot="bottom" class="custom-tab-bar">
+
+    <ion-tab-button tab="home">
+      <ion-icon [name]="currentTab === 'home' ? 'unika-home-active' : 'unika-home-default'"></ion-icon>
+      <ion-label [ngClass]="{ 'active-label': currentTab === 'home' }">Home</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="all">
+      <ion-icon [name]="currentTab === 'all' ? 'unika-all-active' : 'unika-all-default'"></ion-icon>
+      <ion-label [ngClass]="{ 'active-label': currentTab === 'all' }">All</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button disabled></ion-tab-button>
+
+    <ion-tab-button tab="new-co">
+      <ion-icon [name]="currentTab === 'new-co' ? 'unika-newco-active' : 'unika-newco-default'"></ion-icon>
+      <ion-label [ngClass]="{ 'active-label': currentTab === 'new-co' }">NewCo</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="wallet">
+      <ion-icon [name]="currentTab === 'wallet' ? 'unika-wallet-active' : 'unika-wallet-default'"></ion-icon>
+      <ion-label [ngClass]="{ 'active-label': currentTab === 'wallet' }">Wallet</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>

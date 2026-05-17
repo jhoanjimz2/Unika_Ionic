@@ -1,0 +1,127 @@
+<app-header
+  #header
+  [border]="true"
+  [backIcon]="true"
+  [modalDismiss]="true"
+></app-header>
+<ion-content [fullscreen]="true" class="main-container">
+  <ion-card class="main-container__card">
+    <ion-card-header class="main-container--text-center">
+      <ion-text>
+        <span class="main-container--f-w-b">
+          Saldo disponibile
+        </span>
+        <br />
+        <span class="main-container__card__text-atm">{{ "ATM/€ " }}</span>
+        <span class="main-container--f-z-36">{{
+          wallet.balance! | formattNumber
+        }}</span>
+      </ion-text>
+    </ion-card-header>
+    <ion-card-content class="main-container__card__content">
+      <form [formGroup]="formWithdraw" (ngSubmit)="recharge()">
+        <ion-label>Importo</ion-label>
+        <br />
+        <ion-label class="main-container__card__content__symbol-eur"
+          >€</ion-label
+        >
+        <input
+          (focus)="focus()"
+          (focusout)="losesFocus()"
+          class="main-container__card__content__input"
+          formControlName="amount"
+          name="amount"
+          mask="separator.2"
+          thousandSeparator="."
+          decimalMarker=","
+          inputmode="numeric"
+          separatorLimit="99999999"
+        />
+      </form>
+
+      <div class="main-container__card__content__amounts">
+        <ion-button
+          *ngFor="let amount of amounts"
+          (click)="setAmount(amount)"
+          class="main-container__card__content__btn-amount"
+        >
+          {{ amount + " €" }}
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-label class="main-container__title-payment-method">
+    Metodo di pagamento
+  </ion-label>
+  <ion-card
+    *ngFor="let card of paymentMethods; index as i"
+    class="main-container__payment-method-card"
+    [ngClass]="{
+      'main-container--border-success': indexPayment === i + 1
+    }"
+    (click)="paymentMethod = card; indexPayment = i + 1"
+  >
+    <ion-grid>
+      <ion-row>
+        <ion-col size="auto">
+          <div class="main-container__payment-method-card__icon-card">
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+        </ion-col>
+        <ion-col
+          size="auto"
+          class="main-container__payment-method-card__col-text"
+        >
+          <ion-text>
+            <span
+              >Finisce con ****{{
+                card.data[0].card.last4
+              }}</span
+            >
+            <br />
+            <span class="main-container__payment-method-card__text-name"
+              >Nome sulla carta:
+              {{ card.data[0].billing_details.name }}</span
+            >
+            <br />
+            <span
+              class="main-container__payment-method-card__text-date-expired"
+            >
+              Nome sulla carta
+              {{
+                card.data[0].card.exp_month + "/" + card.data[0].card.exp_year
+              }}
+            </span>
+          </ion-text>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+  <ion-card class="main-container__add_card">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="auto" class="main-container__add_card__col-icon">
+          <div
+            class="main-container__add_card__icon"
+            (click)="modalOptionsRecharge()"
+          >
+            <ion-icon name="add"></ion-icon>
+          </div>
+        </ion-col>
+        <ion-col size="auto" class="main-container__add_card__col-text">
+          <span class="main-container__add_card__text">
+            AGGIUNGI NUOVA CARTA
+          </span>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+  <div class="main-container__btn-recharge">
+    <ion-button
+      (click)="recharge()"
+      [disabled]="formWithdraw.invalid || loading || !paymentMethod"
+      >Ricarica ora</ion-button
+    >
+  </div>
+</ion-content>

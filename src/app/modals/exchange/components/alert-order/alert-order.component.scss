@@ -1,0 +1,245 @@
+// alert-order.component.scss
+.alert-order {
+  background-color: #fff;
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 2rem 1.5rem;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex: 1;
+  }
+
+  &__icon {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 3rem;
+      color: #fff;
+    }
+
+    &--confirm {
+      background-color: #ef0000;
+
+      ion-icon {
+        font-size: 5rem;
+      }
+    }
+
+    &--cancelled {
+      background-color: #ef0000;
+    }
+
+    &--success {
+      background-color: #16a34a;
+    }
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+    text-align: center;
+  }
+
+  &__message {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #000;
+    text-align: center;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 0.5rem;
+  }
+
+  // Actions for confirm state
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  // Order Card (matching your-orders style)
+  &__card {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 0.688rem;
+    padding: 1rem;
+    border: 1px solid #e8f2f8;
+    margin: 0.5rem 0;
+  }
+
+  &__card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__card-left {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  &__token-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  &__card-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-date-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 1.5rem;
+  }
+
+  &__card-date {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__card-time {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__card-type {
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+
+    &--buy {
+      color: #16a34a;
+    }
+
+    &--sell {
+      color: #ef0000;
+    }
+  }
+
+  &__card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  &__card-label {
+    font-size: 0.688rem;
+    color: #6b7280;
+  }
+
+  &__card-value {
+    font-size: 0.688rem;
+    font-weight: 700;
+    color: #b70000;
+  }
+
+  &__card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: end;
+  }
+
+  &__card-progress {
+    font-size: 0.688rem;
+    font-weight: 700;
+    &--cancelled {
+      color: #ef0000;
+    }
+  }
+
+  &__card-price {
+    font-size: 0.688rem;
+    font-weight: 600;
+    color: #ef0000;
+  }
+
+  &__card-order-value {
+    font-size: 0.688rem;
+    font-weight: 700;
+    color: #b70000;
+  }
+
+  // Button
+  &__button {
+    height: 3.5rem;
+    border: none;
+    border-radius: 3rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &--cancel {
+      flex: 1;
+      background-color: transparent;
+      color: #ef0000;
+      border: 2px solid transparent;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+
+    &--confirm-delete {
+      flex: 1;
+      background-color: #000;
+      color: #fff;
+
+      &:hover {
+        background-color: #1a1a1a;
+      }
+    }
+
+    &--cancelled {
+      width: 100%;
+      max-width: 32rem;
+      background-color: #b70000;
+      color: #fff;
+
+      &:hover {
+        background-color: darken(#ef0000, 10%);
+      }
+    }
+
+    &--success {
+      width: 100%;
+      max-width: 32rem;
+      background-color: #000;
+      color: #fff;
+
+      &:hover {
+        background-color: #1a1a1a;
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

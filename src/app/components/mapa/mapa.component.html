@@ -1,0 +1,11 @@
+<div class="mt-6 mb-4 w-full text-center">
+  <h2 class="text-[1.2rem] font-semibold text-[#4F4F4F]">Our projects</h2>
+</div>
+<card class="!block !p-1 text-center">
+  <app-map [allProjectsMap]="allProjectsMap"></app-map>
+  <div class="flex items-center justify-between px-4 pt-2 pb-4">
+    <span class="font-bold text-black">Open to explore our projects</span>
+    <ion-icon (click)="openModalMapDetail()" name="unika-arrow-to-map" class="text-[2rem]"></ion-icon>
+  </div>
+</card>
+

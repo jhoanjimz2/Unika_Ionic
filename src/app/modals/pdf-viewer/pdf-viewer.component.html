@@ -1,0 +1,29 @@
+<app-header
+  [border]="true"
+  [backIcon]="true"
+  [modalDismiss]="true">
+</app-header>
+
+<ion-content>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="downloadPdf()">
+      <ion-icon name="cloud-download"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <div class="pdf-container">
+    <ngx-extended-pdf-viewer
+      [src]="pdfPath"
+      [height]="'100%'"
+      [showHandToolButton]="false"
+      [showOpenFileButton]="false"
+      [showPrintButton]="true"
+      [showDownloadButton]="true"
+      [showPresentationModeButton]="false"
+      [showSidebarButton]="true"
+      [zoom]="'auto'"
+      (pdfLoaded)="onPdfLoaded()"
+      (pdfLoadingFailed)="onPdfLoadError($event)">
+    </ngx-extended-pdf-viewer>
+  </div>
+</ion-content>

@@ -1,0 +1,159 @@
+ion-content {
+  --overflow: auto;
+}
+
+// Reemplaza ion-card — div nativo que no interfiere con el scroll de Ionic
+.page-wrapper {
+  background: #ffffff;
+  box-shadow: none;
+  padding: 1rem 1rem 5rem 1rem; // padding equivalente al ion-card original
+  max-width: 40.625rem;
+  margin: 0 auto;
+
+  ion-label {
+    font-size: 0.688rem;
+  }
+
+  ion-input {
+    margin-top: 0.188rem;
+    font-size: 0.938rem;
+    height: 2.625rem;
+    min-height: 2.625rem;
+  }
+
+  ion-textarea {
+    margin-top: 0.188rem;
+    font-size: 0.938rem;
+    height: 2.625rem;
+    min-height: 2.625rem;
+  }
+
+  ion-grid {
+    padding: 0;
+    margin: 0;
+  }
+
+  ion-select {
+    --highlight-color-focused: var(--ion-color-danger);
+    --highlight-color-valid: var(--ion-color-success);
+    min-height: 2.625rem;
+  }
+}
+
+.col-btn-edit {
+  padding: 0;
+  text-align: right;
+
+  ion-button {
+    --border-color: #ffffff;
+    --background-activated: #ffffff;
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    height: 2.188rem;
+    min-height: 2.188rem;
+    width: 2.813rem;
+    min-width: 2.813rem;
+    --box-shadow: none;
+
+    ion-icon {
+      font-size: 2.125rem;
+    }
+  }
+}
+
+.col-update {
+  padding: 0;
+  text-align: right;
+
+  ion-button {
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --border-radius: 3.125rem;
+    height: 2.125rem;
+    min-height: 2.125rem;
+    width: 9rem;
+    --box-shadow: none;
+  }
+}
+
+.col-cancel {
+  padding: 0;
+  text-align: right;
+
+  ion-button {
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --border-radius: 3.125rem;
+    height: 2.125rem !important;
+    min-height: 2.125rem !important;
+    width: 6.25rem;
+    --box-shadow: none;
+  }
+}
+
+.container-card-doc {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.313rem;
+
+  &__inner {
+    height: 13.563rem;
+    width: 20.625rem;
+    border: solid 0.063rem #e1e1e1;
+    border-radius: 0.5rem;
+    text-align: center;
+    padding-top: 3.125rem;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    ion-icon {
+      font-size: 2.188rem;
+    }
+  }
+
+  &--f-z-14 {
+    font-size: 0.875rem;
+  }
+
+  &--f-z-11 {
+    font-size: 0.688rem;
+  }
+
+  &--text-dark {
+    color: #000000;
+  }
+
+  &--text-success {
+    color: #35c93f;
+  }
+
+  &--text-grey {
+    color: #6c757d;
+  }
+
+  &--text-orange {
+    color: #fe8c0f;
+  }
+
+  &--text-cursive {
+    font-style: italic;
+  }
+}
+
+ion-button {
+  text-transform: none;
+  --box-shadow: none;
+}
+
+.space {
+  margin-top: 0.625rem;
+}

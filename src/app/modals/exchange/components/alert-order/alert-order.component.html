@@ -1,0 +1,98 @@
+<!-- alert-order.component.html -->
+<div class="alert-order">
+  <!-- Confirm Delete State -->
+  <div class="alert-order__content" *ngIf="alertType === 'confirm'">
+    <div class="alert-order__icon alert-order__icon--confirm">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+    </div>
+
+    <h2 class="alert-order__title">Are you sure?</h2>
+
+    <p class="alert-order__message">
+      Please confirm that you want to delete your order, this action cannot be undone. Once you cancel your order, it will be taken down from the exchange. You will be able to place a new order at any time
+    </p>
+
+    <div class="alert-order__actions">
+      <button
+        class="alert-order__button alert-order__button--cancel"
+        (click)="cancel()">
+        Cancel
+      </button>
+      <button
+        class="alert-order__button alert-order__button--confirm-delete"
+        (click)="confirmDelete()">
+        Yes, cancel order
+      </button>
+    </div>
+  </div>
+
+  <!-- Cancelled State -->
+  <div class="alert-order__content" *ngIf="alertType === 'cancelled'">
+    <div class="alert-order__icon alert-order__icon--cancelled">
+      <ion-icon name="trash-outline"></ion-icon>
+    </div>
+
+    <h2 class="alert-order__title">Order cancelled</h2>
+
+    <!-- Order Card -->
+    <div class="alert-order__card" *ngIf="orderDetails">
+      <div class="alert-order__card-header">
+        <div class="alert-order__card-left">
+          <div class="alert-order__token-icon">
+            <svg width="100%" height="100%" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="24" fill="#6B8E23"/>
+            </svg>
+          </div>
+          <div class="alert-order__card-info">
+            <div class="alert-order__card-date-row">
+              <span class="alert-order__card-date">{{ orderDetails.date }}</span>
+              <span class="alert-order__card-time">{{ orderDetails.time }}</span>
+              <span
+                class="alert-order__card-type"
+                [class.alert-order__card-type--buy]="orderDetails.type === 'buy'"
+                [class.alert-order__card-type--sell]="orderDetails.type === 'sell'">
+                {{ orderDetails.type | uppercase }}
+              </span>
+            </div>
+            <h3 class="alert-order__card-title">
+              {{ orderDetails.tokenName }} ({{ orderDetails.tokenSymbol }})
+            </h3>
+            <p class="alert-order__card-label">{{ orderDetails.orderAmount }}</p>
+            <p class="alert-order__card-label">{{ orderDetails.priceLabel }}</p>
+            <p class="alert-order__card-value">order value</p>
+          </div>
+        </div>
+        <div class="alert-order__card-right">
+          <span class="alert-order__card-progress alert-order__card-progress--cancelled">
+            {{ orderDetails.progress }}
+          </span>
+          <span class="alert-order__card-price">{{ orderDetails.price }}</span>
+          <span class="alert-order__card-order-value">{{ orderDetails.orderValue }}</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="alert-order__button alert-order__button--cancelled" (click)="goToHome()">
+      Go to home
+    </button>
+  </div>
+
+  <!-- Success State -->
+  <div class="alert-order__content" *ngIf="alertType === 'success'">
+    <div class="alert-order__icon alert-order__icon--success">
+      <ion-icon name="checkmark"></ion-icon>
+    </div>
+
+    <h2 class="alert-order__title">Congratulations</h2>
+
+    <p class="alert-order__message">
+      Your order has been placed.<br>
+      To view all your orders,<br>
+      please visit your wallet
+    </p>
+
+    <button class="alert-order__button alert-order__button--success" (click)="close()">
+      Continua
+    </button>
+  </div>
+</div>

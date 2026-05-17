@@ -1,0 +1,13 @@
+ion-popover {
+  --width: 130px;
+}
+
+/* styles.scss */
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

@@ -1,0 +1,68 @@
+<div class="main-container">
+  <ion-card class="main-container__card">
+    <ion-card-header class="main-container--text-center">
+      <ion-text>
+        <ion-icon
+          *ngIf="action === 'accept'"
+          class="main-container__card__icon"
+          name="checkmark-done-circle"
+        ></ion-icon>
+
+        <ion-icon
+          *ngIf="action === 'decline'"
+          class="main-container__card__icon-decline"
+          name="alert-circle-outline"
+        ></ion-icon>
+        <br />
+        <br />
+        <span
+          class="main-container__card__text-amount"
+          [ngClass]="{ 'main-container--text-decline': action === 'decline' }"
+          >{{ amount | formattNumber }}</span
+        >
+        <br />
+        <span
+          class="main-container--text-success"
+          [ngClass]="{ 'main-container--text-decline': action === 'decline' }"
+          >
+          ATM ACCETTATI</span
+        >
+      </ion-text>
+    </ion-card-header>
+    <ion-card-content class="main-container--text-center">
+      <ion-text>
+        <br />
+        <span *ngIf="action === 'accept' && transactionType === 'receive'">
+          Hai accettato gli ATM inviati da
+        </span>
+
+        <span *ngIf="action === 'accept' && transactionType === 'send'">
+          Hai accettato gli ATM richiesti da
+        </span>
+        <div *ngIf="action === 'decline'">
+          <span
+            >Hai{{ " " }}</span
+          >
+          <span class="main-container--f-w-b"
+            >RIFIUTATI{{ " " }}</span
+          >
+          <span *ngIf="transactionType === 'receive'">
+            gli ATM inviati da
+          </span>
+
+          <span *ngIf="transactionType === 'send'">
+            gli ATM richiesti da
+          </span>
+        </div>
+        <br *ngIf="action === 'accept'" />
+        <span class="main-container--f-w-b">{{ nameFrom }}</span>
+      </ion-text>
+      <br />
+      <br />
+      <br />
+      <ion-button (click)="closeModal()">
+        Torna Al Wallet
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</div>

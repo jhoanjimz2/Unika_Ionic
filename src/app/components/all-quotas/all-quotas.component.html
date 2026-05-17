@@ -1,0 +1,20 @@
+<card class="mt-[1rem] !p-6 !block text-center">
+
+  <h2 class="text-lg font-semibold mb-4">All Quotas</h2>
+
+  <div class="flex justify-center mb-6">
+    <div class="flex -space-x-[2rem]">
+      <ng-container *ngFor="let project of allProjects.slice(0, 5)">
+        <img
+          [src]="project.logo ? project.logo : `https://placehold.co/40x40?text=${project.name}`"
+          class="w-[5rem] h-[5rem] rounded-full shadow-md object-cover" />
+      </ng-container>
+    </div>
+  </div>
+
+  <button
+    routerLink="/tabs/all"
+    class="bg-negro text-white font-semibold text-[1rem] py-2 w-[50%] rounded-xl shadow">
+    View all
+  </button>
+</card>

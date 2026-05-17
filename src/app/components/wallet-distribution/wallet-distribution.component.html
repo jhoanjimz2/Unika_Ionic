@@ -1,0 +1,63 @@
+<card class="wallet-distribution">
+  <!-- Header -->
+  <div class="wallet-distribution__header">
+    <div class="wallet-distribution__icon">
+      <ion-icon name="unika-wallet-distribution"></ion-icon>
+    </div>
+    <div class="wallet-distribution__header-info">
+      <h2 class="wallet-distribution__title">My Wallet distribution</h2>
+      <p class="wallet-distribution__subtitle">
+        Quotas value: {{myAllProjects?.totalTokensBalance ?? 0 | formattNumber:5 }} ATM/€
+      </p>
+    </div>
+    <div class="wallet-distribution__reload-wrapper">
+      <span class="wallet-distribution__last-update">
+        {{ getFormattedDate() }}
+      </span>
+      <button
+        class="wallet-distribution__reload-btn"
+        (click)="reloadData()"
+        title="Reload data">
+        <ion-icon name="reload-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="wallet-distribution__chart">
+    <swiper-container
+      slides-per-view="5"
+      resistance-ratio="0"
+      loop="false"
+      class="wallet-distribution__swiper">
+      <swiper-slide
+        *ngFor="let project of myAllProjects?.allProjects"
+        class="wallet-distribution__slide">
+
+        <div class="wallet-distribution__percentage">{{ project.percentage }}%</div>
+
+        <div class="wallet-distribution__bar-container">
+          <div
+            (click)="openModalViewProyect(project)"
+            class="wallet-distribution__bar"
+            [style.height]="(project.percentage * 1.5) + 'px'"></div>
+        </div>
+
+        <!-- Info -->
+        <img
+          (click)="openModalViewProyect(project)"
+          [src]="project.logo ? project.logo : 'https://placehold.co/40x40'"
+          class="wallet-distribution__logo"
+          alt="{{ project.initial }}" />
+        <div class="wallet-distribution__initial" (click)="openModalViewProyect(project)">{{ project.initial }}</div>
+        <div class="wallet-distribution__balance" (click)="openModalViewProyect(project)">
+          {{ project.tokensBalance ?? 0 | shortCurrency }}
+        </div>
+      </swiper-slide>
+    </swiper-container>
+
+    <!-- Línea "piso" que cruza toda la zona visible -->
+    <div
+      *ngIf="myAllProjects?.allProjects?.length"
+      class="wallet-distribution__baseline"></div>
+  </div>
+</card>

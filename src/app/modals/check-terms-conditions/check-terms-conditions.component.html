@@ -1,0 +1,49 @@
+<ion-content>
+
+  <div class="w-full h-full flex flex-col justify-center items-center p-[2rem] gap-[1rem]">
+
+    <ion-icon name="unika-check-true" class="w-[6.0625rem] h-[6.0625rem]"></ion-icon>
+    <label class="font-bold text-black text-[1.5rem]">You're already registered</label>
+
+    <p class="text-black font-light text-center">
+      You already have an account in our
+      system because you are registered with
+      Passaparola, which is part of the Single
+      Registry, where many other companies
+      are also listed, including Unika.
+    </p>
+    <p class="text-black font-light text-center">
+      To proceed with opening a Unika wallet,
+      please accept the Terms and Conditions
+      of our platform.
+    </p>
+
+    <form [formGroup]="formTerms" id="formTerms" (ngSubmit)="aceptTermsConditions()" autocomplete="off" class="w-full">
+      <label class="cursor-pointer flex items-center gap-2">
+        <input
+          type="checkbox"
+          formControlName="checkTerms"
+          name="checkTerms"
+          class="custom-checkbox"
+        />
+        <span class="text-black font-light text-sm">
+          I accept the
+          <span class="font-bold text-vinotinto text-[.9375rem]">Terms and Conditions</span>
+          and the
+          <span class="font-bold text-vinotinto text-[.9375rem]">Privacy Policy</span>
+        </span>
+      </label>
+    </form>
+
+
+    <button
+      type="submit" form="formTerms"
+      [disabled]="!formTerms.valid"
+      [ngClass]="!formTerms.valid ? 'opacity-50' : 'opacity-100'"
+      class="bg-vinotinto text-white text-[1.2rem] w-full h-[3.795rem] rounded-[1.75rem] border-[.1rem] border-solid">
+      {{'Open Unika Wallet'}}
+    </button>
+
+  </div>
+
+</ion-content>

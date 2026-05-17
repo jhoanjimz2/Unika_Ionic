@@ -1,0 +1,201 @@
+<app-header [border]="true" [backIcon]="true" [modalDismiss]="true">
+</app-header>
+<ion-content>
+  <div class="w-full h-full p-4 bg-[#f9f9f9]">
+    <div
+      (click)="modalFriends()"
+      class="w-full p-4 bg-white rounded-[.938rem] shadow-md flex flex-row"
+    >
+      <div class="flex flex-row gap-4 w-full items-center">
+        <img
+          src="https://flagcdn.com/h40/{{
+            summaryCommunity.countryCode | lowercase
+          }}.png"
+          alt="Flag"
+          class="h-8 w-auto object-contain rounded-md"
+        />
+        <div class="flex flex-col">
+          <label class="font-normal text-[#000000] text-[0.75rem]"
+            >Community</label
+          >
+          <label class="font-bold text-vinotinto text-[0.938rem]">{{
+            summaryCommunity.country
+          }}</label>
+        </div>
+      </div>
+      <div class="flex flex-row gap-4 justify-center items-center">
+        <label class="font-bold text-vinotinto text-[1.813rem]">{{
+          summaryCommunity.friends
+        }}</label>
+        <ion-button>
+          <ion-icon name="unika-user-plus"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-row justify-between items-center mt-8 pb-4 border-b border-solid border-b-vinotinto"
+    >
+      <div class="flex flex-col justify-between items-start gap-2">
+        <div class="w-full flex flex-row gap-2 items-center justify-start">
+          <label class="font-normal text-[#000000] text-[0.875rem]"
+            >Il tuo guadagno</label
+          >
+          <ion-icon
+            (click)="showAtm = !showAtm"
+            [name]="showAtm ? 'eye-off-outline' : 'eye-outline'"
+          >
+          </ion-icon>
+        </div>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{
+            showAtm ? (summaryCommunity.earnings! | formattNumber) : "******"
+          }}
+          ATM/€
+        </label>
+        <label class="font-normal text-[#000000] text-[0.875rem]">{{
+          user.createdAt | date : "'dd/MM/yyyy"
+        }}</label>
+      </div>
+      <div class="flex flex-col justify-between items-end gap-2">
+        <label class="font-normal text-[#000000] text-[0.875rem]"
+          >Mancano</label
+        >
+        <label class="font-bold text-[#000000] text-[1.375rem]">
+          -{{ summaryCommunity.missingToNextLevel! | formattNumber }}
+        </label>
+        <label class="font-normal text-[#000000] text-[0.875rem]"
+          >al prossimo livello</label
+        >
+      </div>
+    </div>
+
+    <div class="w-full grid grid-cols-3 mt-4">
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]"> Personali</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.myRewardPoints | formattNumber }}
+        </label>
+      </div>
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]">Amici diretti</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.friends }}
+        </label>
+      </div>
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]">Membri totali</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.communityFriends }}
+        </label>
+      </div>
+    </div>
+
+    <div class="w-full grid grid-cols-3 mt-8">
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]">Cashback</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.rewardPoints | formattNumber }}
+        </label>
+      </div>
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]">Il mio livelo</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.worldRewardPoints?.level }}
+        </label>
+      </div>
+      <div class="col-span-1 flex flex-col justify-center items-center">
+        <label class="font-normal text-[#000000]">La mia %</label>
+        <label class="font-bold text-vinotinto text-[1.375rem]">
+          {{ summaryCommunity.worldRewardPoints?.percentage }}%
+        </label>
+      </div>
+    </div>
+
+    <app-invite-card></app-invite-card>
+
+    <label class="font-bold text-[1.2rem] mt-4 block">Livello</label>
+
+    <div class="flex flex-col py-4">
+      <div
+        class="grid grid-cols-10 p-2"
+        *ngFor="let worldRewardPoint of worldRewardPoints"
+        (click)="modalFriendsByLevel(worldRewardPoint)"
+        [ngClass]="{
+          'bg-vinotinto': isCurrentLevel(worldRewardPoint.level),
+          'opacity-50': !isCurrentLevel(worldRewardPoint.level)
+        }"
+      >
+        <div class="col-span-2">
+          <div
+            class="w-[2.875rem] h-[2.875rem] rounded-full bg-white flex justify-center items-center"
+          >
+            <div
+              [style.border-color]="worldRewardPoint.color"
+              class="w-[2.563rem] h-[2.563rem] border-[.188rem] border-solid border-[#cccccc] rounded-full flex justify-center items-center text-[0.688rem]"
+            >
+              {{ worldRewardPoint.level }}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 flex flex-col justify-center items-center">
+          <label
+            class="text-[0.75rem]"
+            [ngClass]="{
+              '!text-white': isCurrentLevel(worldRewardPoint.level)
+            }"
+          >
+            {{ worldRewardPoint.rewardPointsFrom | formattNumber }} € cashback
+          </label>
+          <label
+            class="text-[0.938rem]"
+            [ngClass]="{
+              '!text-white': isCurrentLevel(worldRewardPoint.level)
+            }"
+          >
+            {{ worldRewardPoint.percentage }}%
+          </label>
+        </div>
+
+        <div class="col-span-1 flex flex-col justify-center items-center">
+          <ion-icon
+            [ngClass]="{
+              '!text-white': isCurrentLevel(worldRewardPoint.level)
+            }"
+            name="checkmark-done-outline"
+          >
+          </ion-icon>
+        </div>
+
+        <div class="col-span-2 flex flex-col justify-center items-center">
+          <label
+            class="text-[0.75rem]"
+            [ngClass]="{
+              '!text-white': isCurrentLevel(worldRewardPoint.level)
+            }"
+          >
+            amici
+          </label>
+          <label
+            class="text-[0.875rem]"
+            [ngClass]="{
+              '!text-white': isCurrentLevel(worldRewardPoint.level)
+            }"
+          >
+            {{ worldRewardPoint.friendsBylevel?.length }}
+          </label>
+        </div>
+
+        <!-- <div class="col-span-2 flex flex-col justify-center items-center">
+          <label class="text-[.8rem]" [ngClass]="{ '!text-white': isCurrentLevel(worldRewardPoint.level) }">
+            My ATM/€
+          </label>
+          <label [ngClass]="{ '!text-white': isCurrentLevel(worldRewardPoint.level) }">
+            {{ worldRewardPoint.earnings! | formattNumber }}
+          </label>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</ion-content>

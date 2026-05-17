@@ -1,0 +1,187 @@
+<ion-content>
+  <swiper-container
+    class="h-full"
+    #swiperContainer
+    slides-per-view="1"
+    loop="false"
+    allow-touch-move="false"
+    pagination="false"
+  >
+    <swiper-slide class="h-full">
+      <div
+        class="w-full h-full p-[1.25rem] flex flex-col items-center justify-center gap-[1rem]"
+      >
+        <label class="font-bold text-[1.125rem]">Payment</label>
+
+        <div
+          class="flex flex-row items-center justify-center gap-4 pb-2 border-solid border-b border-[#C2C5D4]"
+        >
+          <label class="text-[#6D6D6D] font-normal text-[0.875rem]"
+            >Total to be paid</label
+          >
+          <label class="font-bold text-[1.125rem]"
+            >{{ totalPrice | formattNumber }} €/ATM</label
+          >
+        </div>
+
+        <label class="text-[#6D6D6D] font-normal text-[0.875rem]"
+          >In the concept of the payment, please insert this ID</label
+        >
+
+        <div class="relative">
+          <label
+            class="font-bold text-[2.1875rem]"
+            [ngClass]="{
+              'text-negro': buyNik,
+              'text-vinotinto': !buyNik
+            }"
+          >{{
+            cause
+          }}</label>
+          <ion-icon
+            class="w-5 h-5 absolute -right-8 top-1/2 -translate-y-1/2 cursor-pointer"
+            name="unika-copy"
+            (click)="copyToClipboard(cause)"
+          >
+          </ion-icon>
+        </div>
+
+        <div class="flex justify-center items-center gap-1">
+          <ion-icon
+            name="unika-museum"
+            class="text-[1.125rem] text-black"
+          ></ion-icon>
+          <label class="font-bold text-[1.125rem]">Wire transfer info</label>
+        </div>
+
+        <div class="flex justify-center items-center gap-1">
+          <ion-icon
+            class="w-5 h-5 cursor-pointer"
+            name="unika-copy"
+            (click)="
+              copyToClipboard(
+                'Cohesion LDA\nLT90 3250 0046 3563 5045\nRevolut Ltd\nREVOLT21'
+              )
+            "
+          >
+          </ion-icon>
+          <label class="font-medium text-[0.8125rem] text-vinotinto"
+            >copy all</label
+          >
+        </div>
+
+        <div
+          class="flex flex-col gap-4 w-full p-[.875rem] bg-[#FFFFFF] rounded-[1.25rem] shadow-md"
+        >
+          <div class="flex flex-row items-center justify-between w-full">
+            <div class="flex flex-col items-start justify-center">
+              <label class="text-[0.8125rem] font-normal">{{
+                "Recipient"
+              }}</label>
+              <label class="text-[1rem] font-bold">{{ "Cohesion LDA" }}</label>
+            </div>
+            <ion-icon
+              class="w-5 h-5 cursor-pointer"
+              name="unika-copy"
+              (click)="copyToClipboard('Cohesion LDA')"
+            >
+            </ion-icon>
+          </div>
+          <div class="flex flex-row items-center justify-between w-full">
+            <div class="flex flex-col items-start justify-center">
+              <label class="text-[0.8125rem] font-normal">{{ "IBAN" }}</label>
+              <label class="text-[1rem] font-bold">{{
+                "LT90 3250 0046 3563 5045"
+              }}</label>
+            </div>
+            <ion-icon
+              class="w-5 h-5 cursor-pointer"
+              name="unika-copy"
+              (click)="copyToClipboard('LT90 3250 0046 3563 5045', true)"
+            >
+            </ion-icon>
+          </div>
+          <div class="flex flex-row items-center justify-between w-full">
+            <div class="flex flex-col items-start justify-center">
+              <label class="text-[0.8125rem] font-normal">Bank name</label>
+              <label class="text-[1rem] font-bold">{{ "Revolut Ltd" }}</label>
+            </div>
+            <ion-icon
+              class="w-5 h-5 cursor-pointer"
+              name="unika-copy"
+              (click)="copyToClipboard('Revolut Ltd')"
+            >
+            </ion-icon>
+          </div>
+          <div class="flex flex-row items-center justify-between w-full">
+            <div class="flex flex-col items-start justify-center">
+              <label class="text-[0.8125rem] font-normal">BIC/SWIFT</label>
+              <label class="text-[1rem] font-bold">{{ "REVOLT21" }}</label>
+            </div>
+            <ion-icon
+              class="w-5 h-5 cursor-pointer"
+              name="unika-copy"
+              (click)="copyToClipboard('REVOLT21')"
+            >
+            </ion-icon>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-row gap-4">
+          <button
+            (click)="goBack()"
+            class="w-full h-[3.3125rem] rounded-[1.6875rem] font-bold"
+            [ngClass]="{
+              'text-negro': buyNik,
+              'text-rojo': !buyNik
+            }"
+          >
+            Go back
+          </button>
+          <button
+            (click)="confirm()"
+            class="w-full h-[3.3125rem] rounded-[1.6875rem] font-bold text-white"
+            [ngClass]="{
+              'bg-negro': buyNik,
+              'bg-vinotinto': !buyNik
+            }"
+          >
+            Confirm
+          </button>
+        </div>
+      </div>
+    </swiper-slide>
+
+    <swiper-slide>
+      <div
+        class="w-full h-full p-[1.25rem] flex flex-col items-center justify-center gap-[3rem]"
+      >
+        <ion-icon
+          name="unika-pending-wire-transfer"
+          class="w-[6.0625rem] h-[6.0625rem]"
+        ></ion-icon>
+
+        <label class="text-[2.125rem] font-bold">Processing payment</label>
+        <label class="text-[1rem] font-normal text-center">
+          We are processing your payment, as <br />
+          soon as we receive it, we'll add the <br />
+          purchased tokens to your wallet.
+        </label>
+        <label class="tetx-[1rem] font-bold"
+          >Feel free to close this screen</label
+        >
+
+        <button
+          (click)="home()"
+          class="w-[9.9375rem] h-[3.3125rem] rounded-[1.6875rem] font-bold text-white"
+          [ngClass]="{
+            'bg-negro': buyNik,
+            'bg-vinotinto': !buyNik
+          }"
+        >
+          Go to home
+        </button>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</ion-content>

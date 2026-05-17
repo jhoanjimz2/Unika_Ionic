@@ -1,0 +1,33 @@
+<ion-card class="main-container">
+  <ion-card-content>
+    <ion-label class="main-container__title">Come vuoi ricaricare?</ion-label>
+    <ion-grid class="main-container--m-t-20">
+      <ion-row (click)="modalRecharge()" class="main-container--border-success">
+        <ion-col size="2" class="main-container__left-icon"
+          ><ion-icon name="card-outline"></ion-icon
+        ></ion-col>
+        <ion-col class="main-container__text">Carta Debito/Credito</ion-col>
+        <ion-col size="1" class="main-container__right-icon"
+          ><ion-icon name="chevron-forward-outline"></ion-icon
+        ></ion-col>
+      </ion-row>
+      <ion-row
+        (click)="modalRechargeTransfer()"
+        class="main-container--border-success"
+      >
+        <ion-col size="2" class="main-container__left-icon"
+          ><ion-icon name="unika-museum"></ion-icon
+        ></ion-col>
+        <ion-col class="main-container__text">
+          <div class="main-container__label">
+            raccomandato
+          </div>
+          Bonifico</ion-col
+        >
+        <ion-col size="1" class="main-container__right-icon"
+          ><ion-icon name="chevron-forward-outline"></ion-icon
+        ></ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,52 @@
+<ion-content>
+  <div
+    class="w-full h-full p-[1.25rem] flex flex-col items-center justify-center gap-[1rem]"
+  >
+    <ion-icon
+      name="unika-check-true"
+      class="w-[6.0625rem] h-[6.0625rem]"
+    ></ion-icon>
+
+    <label class="font-bold text-[2.125rem]">Payment done</label>
+
+    <div
+      class="flex flex-row items-center gap-4 w-full p-[.875rem] border border-solid border-[#E8F2F8] bg-blanco rounded-[1.25rem] shadow-md"
+    >
+      <div class="w-full flex flex-col items-center justify-center text-center">
+        <label class="font-medium text-[0.875rem]"
+          >You successfully <br />
+          purchased</label
+        >
+        <label class="font-bold text-[1.5rem]"
+          >{{ parsedQuantity | formattNumber }} {{ project?.initial }}</label
+        >
+      </div>
+
+      <div class="w-full flex flex-col items-center justify-center text-center">
+        <label class="font-medium text-[0.875rem]"
+          >and received a <br />
+          bonus of</label
+        >
+        <label class="font-bold text-[1.5rem]"
+          >{{ bonusTokens | formattNumber }} {{ project?.initial }}</label
+        >
+      </div>
+    </div>
+
+    <label class="text-[1rem]">You now have a total of</label>
+    <label class="font-bold text-[2.375rem]"
+      >{{ totalTokensWithBonus | formattNumber }} {{ project?.initial }}</label
+    >
+
+    <button
+      (click)="home()"
+      class="w-[9.9375rem] h-[3.3125rem] rounded-[1.6875rem] font-bold text-white"
+      [ngClass]="{
+        'bg-vinotinto': buyNik,
+        'bg-negro': !buyNik
+      }"
+    >
+      Go to home
+    </button>
+  </div>
+</ion-content>

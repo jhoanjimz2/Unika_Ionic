@@ -1,0 +1,20 @@
+<div class="flex gap-2 flex-nowrap overflow-x-auto w-full scrollbar-hide">
+  @for (option of options; track option.id) {
+    <button
+      (click)="selectOption(option.id)"
+      [ngClass]="{
+        'flex-shrink-0 h-[2.4375rem] rounded-[1.25rem] text-[1rem] flex justify-center items-center': true,
+        'w-[2.4375rem] !text-[1.6rem]': option.icon,
+        'px-4': !option.icon,
+        'bg-vinotinto text-blanco': isSelected(option.id),
+        'bg-grisClaro text-negro': !isSelected(option.id)
+      }"
+    >
+      @if (option.icon) {
+        <ion-icon [name]="option.icon"></ion-icon>
+      } @else {
+        {{ option.label }}
+      }
+    </button>
+  }
+</div>

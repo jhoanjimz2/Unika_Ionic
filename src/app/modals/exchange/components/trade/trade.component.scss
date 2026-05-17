@@ -1,0 +1,520 @@
+.trade {
+  &__token-section {
+    background-color: #fff;
+    padding: 1rem;
+  }
+
+  &__token-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__token-select {
+    background: #EEF3FC;
+    color: black;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: .5rem;
+    border-radius: .5rem;
+  }
+
+  &__token-badge {
+    background: linear-gradient(135deg, #d4f4dd 0%, #c8f0d4 100%);
+    color: #22c55e;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.375rem 1rem;
+    border-radius: .5rem;
+
+    &--negative {
+      background: linear-gradient(135deg, #fdd4d4 0%, #f0c8c8 100%);
+      color: #dc2626;
+    }
+
+    &--positive {
+      background: linear-gradient(135deg, #d4f4dd 0%, #c8f0d4 100%);
+      color: #22c55e;
+    }
+  }
+
+  &__time-filters {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__time-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #999;
+    cursor: pointer;
+    padding: 0.25rem .5rem;
+    transition: all 0.2s;
+
+    &--active {
+      color: #000;
+      font-weight: 700;
+    }
+  }
+
+  &__price-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  &__price-group {
+    display: flex;
+    flex-direction: column;
+
+    &--end {
+      text-align: end;
+    }
+  }
+
+  &__price-label {
+    font-size: 0.813rem;
+    color: #666;
+  }
+
+  &__price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  &__price-number {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  &__price-currency {
+    font-size: 0.875rem;
+    color: #666;
+  }
+
+  &__trading-area {
+    background-color: #fff;
+    padding: 1rem;
+    padding-top: 0rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__button-input {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.563rem;
+  }
+
+  &__buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__action-btn {
+    height: 2.188rem;
+    font-size: 1.125rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    background-color: #E8F2F8;
+
+    &--right {
+      border-bottom-right-radius: .5rem;
+      border-top-right-radius: .5rem;
+    }
+
+    &--left {
+      border-bottom-left-radius: .5rem;
+      border-top-left-radius: .5rem;
+    }
+
+    &--buy {
+      background-color: #16a34a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    &--sell {
+      background-color: #EF0000;
+      color: #fff;
+      font-weight: 700;
+    }
+  }
+
+  &__separator {
+    width: 100%;
+    height: .5px;
+    border-radius: 5px;
+    background-color: #ccc;
+  }
+
+  &__field-input {
+    display: flex;
+    align-items: center;
+    border-radius: .5rem;
+    padding: .5rem;
+    background-color: #EEF3FC;
+    gap: .5rem;
+    position: relative;
+    transition: opacity 0.2s ease;
+
+    input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 0.875rem;
+      color: #000;
+      background-color: #EEF3FC;
+
+      &::placeholder {
+        color: #000;
+        font-weight: 600;
+      }
+    }
+
+    &--locked {
+      opacity: 0.45;
+      cursor: pointer;
+
+      input {
+        cursor: pointer;
+        pointer-events: none;
+        color: #999;
+
+        &::placeholder {
+          color: #999;
+          font-weight: 400;
+        }
+      }
+    }
+  }
+
+  &__field-unit {
+    font-size: 0.813rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  &__field-error-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &__field-lock-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &__slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: 1.4rem;
+  }
+
+  &__slider {
+    position: relative;
+    height: 0.125rem;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__slider-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.125rem;
+    background-color: #e5e5e5;
+  }
+
+  &__slider-dot {
+    position: relative;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 0.125rem solid #ccc;
+    cursor: pointer;
+    z-index: 1;
+
+    &--active {
+      width: 1rem;
+      height: 1rem;
+      background-color: white;
+      border-color: #3b82f6;
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+      background-color: #f3f4f6;
+      border-color: #d1d5db;
+    }
+  }
+
+  &__slider-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    min-width: 30px;
+  }
+
+  &__available {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__available-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  &__available-label {
+    font-size: 13px;
+    color: #666;
+  }
+
+  &__available-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  &__volume-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin-left: auto;
+  }
+
+  &__price-orders {
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0);
+    will-change: auto;
+    contain: layout style;
+  }
+
+  &__orderbook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  &__orderbook-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #666;
+  }
+
+  &__sell-orders,
+  &__buy-orders {
+    min-height: calc(1.5rem * 7);
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0);
+    contain: layout style paint;
+  }
+
+  &__sell-orders {
+    margin-bottom: 0.125rem;
+  }
+
+  &__buy-orders {
+    margin-top: 0.125rem;
+  }
+
+  &__order {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 1.5rem;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: auto;
+    transition: background-color 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+
+    &--empty {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+  }
+
+  &__order-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    transition: width 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translateZ(0);
+    will-change: width;
+    contain: layout style paint;
+
+    .trade__sell-orders & {
+      background-color: #FF000038;
+    }
+
+    .trade__buy-orders & {
+      background-color: #00FFA838;
+    }
+  }
+
+  &__order-level {
+    font-size: 0.75rem;
+    font-weight: 600;
+    width: 1rem;
+    flex-shrink: 0;
+
+    &--buy {
+      color: #16a34a;
+    }
+
+    &--sell {
+      color: #dc2626;
+    }
+  }
+
+  &__order-price {
+    font-size: 0.813rem;
+    font-weight: 600;
+    flex: 1;
+    text-align: left;
+    color: #dc2626;
+    transform: translateZ(0);
+
+    .trade__buy-orders & {
+      color: #16a34a;
+    }
+  }
+
+  &__order-volume {
+    font-size: 0.75rem;
+    color: #000;
+    display: block;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+    transform: translateZ(0);
+  }
+
+  &__current-price-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #dc2626;
+  }
+
+  &__current-price-unit {
+    font-size: 0.813rem;
+    color: #dc2626;
+  }
+
+  &__bottom-buttons {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+
+    &--container {
+      width: 100%;
+      position: relative;
+      height: 1.938rem;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+  }
+
+  &__buy-button {
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    height: 2.438rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+
+    &--buy {
+      background-color: #16a34a;
+    }
+
+    &--sell {
+      background-color: #EF0000;
+    }
+
+    &--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__percent-button {
+    border: none;
+    border-radius: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    height: 100%;
+    cursor: default;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    transition: width 0.3s ease;
+
+    &--green {
+      width: 100%;
+      background-color: #16a34a;
+      position: absolute;
+      top: 0;
+      left: 0;
+      justify-content: flex-start;
+      padding-left: 1rem;
+    }
+
+    &--red {
+      background-color: #dc2626;
+      position: absolute;
+      top: 0;
+      right: 0;
+      justify-content: flex-end;
+      padding-right: 1rem;
+    }
+  }
+
+  &__empty-state {
+    width: 100%;
+    height: 1.938rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f3f4f6;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+}

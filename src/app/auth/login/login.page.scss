@@ -1,0 +1,305 @@
+// login.page.scss
+
+// =====================
+// Block: login
+// =====================
+.login {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  // =====================
+  // Element: login__body
+  // =====================
+  &__body {
+    width: 100%;
+    height: 100%;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  // =====================
+  // Element: login__spacer
+  // =====================
+  &__spacer {
+    display: block;
+  }
+
+  // =====================
+  // Element: login__header
+  // =====================
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+  }
+
+  // =====================
+  // Element: login__footer
+  // =====================
+  &__footer {
+    width: 100%;
+    padding: 2rem 1.8rem;
+  }
+
+  // =====================
+  // Element: login__register
+  // =====================
+  &__register {
+    text-align: center;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__register-label {
+    color: #000;
+  }
+
+  &__register-link {
+    color: var(--color-vinotinto);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+// =====================
+// Block: phone-form
+// =====================
+.phone-form {
+  width: 100%;
+
+  &__label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  // =====================
+  // Element: phone-form__row
+  // =====================
+  &__row {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dde5e9;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  // =====================
+  // Element: phone-form__prefix
+  // =====================
+  &__prefix {
+    position: relative;
+    flex: 0 0 37.5%; // equivalente a ion-col size="4.5"
+    border-right: 1px solid #dde5e9;
+  }
+
+  &__flag {
+    height: 1.063rem;
+    width: 1.688rem;
+    position: absolute;
+    top: 50%;
+    left: 0.5rem;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &__select {
+    min-height: 3.5rem;
+    padding-left: 2.5rem;
+    width: 100%;
+  }
+
+  // =====================
+  // Element: phone-form__number
+  // =====================
+  &__number {
+    flex: 0 0 62.5%; // equivalente a ion-col size="7.5"
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    border: none;
+    background: transparent;
+
+    // Ocultar flechas en input type=number
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    -moz-appearance: textfield;
+  }
+}
+
+// =====================
+// Block: pin-section
+// =====================
+.pin-section {
+  width: 100%;
+  background-color: var(--color-vinotinto);
+  border-radius: 0.938rem;
+  margin-top: 1rem;
+  padding: 2rem 1rem;
+
+  &__label {
+    color: #fff;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  // =====================
+  // Element: pin-section__inputs
+  // =====================
+  &__inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    // Permite que los inputs se compriman si el espacio es reducido
+    flex-wrap: nowrap;
+  }
+
+  // =====================
+  // Element: pin-section__digit
+  // =====================
+  &__digit {
+    // Tamaño adaptativo: crece/encoge según el espacio disponible
+    flex: 1 1 0;
+    min-width: 0;          // permite que se comprima más allá del contenido
+    aspect-ratio: 7 / 8;   // mantiene proporción ancho/alto tipo "tecla"
+    max-width: 3.5rem;
+    max-height: 4rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    font-size: clamp(1rem, 4vw, 1.5rem); // tipografía también adaptativa
+    font-weight: 700;
+    color: var(--color-vinotinto);
+    background-color: #fff;
+    border: none;
+    outline: none;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  // =====================
+  // Element: pin-section__toggle
+  // =====================
+  &__toggle {
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  // =====================
+  // Element: pin-section__submit
+  // =====================
+  &__submit {
+    width: 100%;
+    margin-top: 1.5rem;
+    background-color: #fff;
+    color: var(--color-vinotinto);
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding: 1rem 0;
+    border-radius: 3.125rem;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    // =====================
+    // Modifier: pin-section__submit--disabled
+    // =====================
+    &--disabled,
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// =====================
+// Block: forgot-pin
+// =====================
+.forgot-pin {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+
+  &__label {
+    color: #000;
+  }
+
+  &__link {
+    color: var(--color-vinotinto);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+// =====================
+// Block: verify-btn
+// =====================
+.verify-btn {
+  border: 0.1rem solid var(--color-vinotinto);
+  font-size: 1.2rem;
+  width: 100%;
+  height: 3.795rem;
+  border-radius: 1.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  // =====================
+  // Modifier: verify-btn--active
+  // =====================
+  &--active {
+    background-color: var(--color-vinotinto);
+    color: #fff;
+  }
+
+  // =====================
+  // Modifier: verify-btn--disabled
+  // =====================
+  &--disabled {
+    background-color: #fff;
+    color: var(--color-vinotinto);
+  }
+}
+
+// =====================
+// ion-select icon (vendor override, fuera de BEM por necesidad)
+// =====================
+ion-select::part(icon) {
+  color: gray !important;
+  position: absolute;
+  right: 0;
+  width: 1.9rem;
+  height: 1.5rem;
+  background-color: #ffffff;
+  min-height: 1.563rem;
+}

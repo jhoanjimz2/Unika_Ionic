@@ -1,0 +1,42 @@
+// pdf-viewer.component.scss
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+ion-content {
+  --background: #525659;
+}
+
+.pdf-container {
+  width: 100%;
+  height: 100%;
+
+  ngx-extended-pdf-viewer {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Ocultar cualquier toolbar residual
+::ng-deep {
+  #toolbarContainer,
+  #secondaryToolbar,
+  .toolbar {
+    display: none !important;
+  }
+
+  #viewerContainer {
+    top: 0 !important;
+  }
+}
+
+
+ion-fab-button {
+  --background: var(--color-vinotinto);
+  --background-activated: var(--color-vinotinto);
+  --color: var(--color-blanco);
+  --color-activated: var(--color-blanco);
+}

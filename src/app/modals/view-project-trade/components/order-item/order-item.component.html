@@ -1,0 +1,24 @@
+<div class="order-item" [ngClass]="{'order-item--buy': isBuy, 'order-item--sell': !isBuy}">
+  <div class="order-item__avatar">
+    <img [src]="order.avatarUrl" class="order-item__avatar-img" alt="Order avatar">
+  </div>
+
+  <div class="order-item__content">
+    <div class="order-item__row">
+      <span class="order-item__label">Quantity</span>
+      <span class="order-item__value">{{ order.quantity | formattNumber:5 }}</span>
+    </div>
+    <div class="order-item__row">
+      <span class="order-item__label">Price</span>
+      <!-- <span
+        class="order-item__change"
+        [ngClass]="{
+          'order-item__change--positive': order.priceChange > 0,
+          'order-item__change--negative': order.priceChange < 0
+        }">
+        {{ order.priceChange > 0 ? '+' : '' }}{{ order.priceChange | formattNumber:5 }}
+      </span> -->
+      <span class="order-item__value">€{{ order.price | formattNumber:5 }}</span>
+    </div>
+  </div>
+</div>

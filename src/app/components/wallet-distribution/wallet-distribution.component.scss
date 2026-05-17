@@ -1,0 +1,170 @@
+.wallet-distribution {
+  margin-top: 1rem;
+  display: block !important;
+  padding: 0 !important;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+  }
+
+  &__icon {
+    background-color: var(--vinotinto, #b70000);
+    width: 40px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    ion-icon {
+      font-size: 1.25rem;
+      color: white;
+    }
+  }
+
+  &__header-info {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  &__reload-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+
+  &__last-update {
+    font-size: 0.6875rem;
+    color: #9ca3af;
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  &__reload-btn {
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    width: 36px;
+    height: 36px;
+
+    &:hover {
+      background-color: #f3f4f6;
+      border-color: var(--vinotinto, #b70000);
+    }
+
+    &:active {
+      transform: scale(0.95);
+
+      ion-icon {
+        animation: spin 0.5s ease-in-out;
+      }
+    }
+
+    ion-icon {
+      font-size: 1.25rem;
+      color: var(--vinotinto, #b70000);
+    }
+  }
+
+  &__chart {
+    position: relative;
+  }
+
+  &__swiper {
+    width: 100%;
+    padding-bottom: 1.5rem;
+  }
+
+  &__slide {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  &__percentage {
+    font-size: 0.75rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+  }
+
+  &__bar-container {
+    margin-bottom: 0.6rem;
+    position: relative;
+    height: 150px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: visible;
+  }
+
+  &__bar {
+    width: 1.25rem;
+    background-color: var(--vinotinto, #b70000);
+    transition: all 0.3s ease;
+  }
+
+  &__logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 0.25rem;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    background-color: white;
+    object-fit: cover;
+  }
+
+  &__initial {
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  &__balance {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--vinotinto, #b70000);
+    font-weight: 700;
+  }
+
+  &__baseline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6.25rem;
+    border-top: 1px solid #d1d5db;
+    z-index: 10;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

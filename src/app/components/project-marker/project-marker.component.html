@@ -1,0 +1,61 @@
+<section class="flex flex-col p-2 py-4">
+  <section
+    (click)="viewProject()"
+    class="h-[184px] rounded-[15px] bg-gray-500 bg-no-repeat bg-cover bg-center"
+    [style.background-image]="'url(' + (project.logo | image) + ')'"
+  ></section>
+  <section class="flex flex-row justify-between items-center mt-2">
+    <article>
+      <div class="text-[15px] leading-[23px]" (click)="viewProject()">
+        {{ project.name }}
+      </div>
+      <div class="text-[11px] leading-[19px]">
+        {{ project.category.categoryTranslation[0].description }}
+      </div>
+      <div class="text-[11px] leading-[19px]">
+        <span class="text-[#17A541] font-semibold"
+          >Invest from
+          {{
+            project.metadataStages[0].minimumPurchase *
+              project.metadataStages[0].tokenPrice | formattNumber
+          }}€</span
+        >
+      </div>
+    </article>
+    <article class="flex flex-row gap-4">
+      <div class="flex flex-col justify-center items-center">
+        <span class="text-[32px] leading-[32px] text-[#41C837] font-bold">
+          {{ "16" }}%
+        </span>
+        <span class="text-[12px] leading-[17px] text-[#6C757D]">{{
+          "BONUS" | translate
+        }}</span>
+      </div>
+    </article>
+  </section>
+  <section class="flex flex-row justify-between gap-2 mt-3">
+    <article
+      class="flex items-center bg-[#B70000] rounded-[26px] py-1 px-1 pr-3"
+    >
+      <ion-icon class="text-[45px] mr-2" name="passaparola-suggest2"></ion-icon>
+      <span class="text-[14px] leading-[19px] text-white">
+        {{ "Condividi" | translate }}
+      </span>
+    </article>
+    <article class="flex flex-row items-center gap-2">
+      <div
+        class="flex flex-row justify-center items-center h-[54px] w-[54px] bg-[#B70000] rounded-full"
+        (click)="howToGet()"
+      >
+        <ion-icon
+          class="text-[24px] text-white"
+          name="passaparola-how-to-get-there"
+        ></ion-icon>
+      </div>
+      <span class="text-[20px] leading-[25px] font-bold"
+        >{{ distance < 1 ? distance * 1000 : distance }}
+        {{ distance < 1 ? "m" : "km" }}</span
+      >
+    </article>
+  </section>
+</section>

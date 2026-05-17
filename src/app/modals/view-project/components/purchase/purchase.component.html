@@ -1,0 +1,18 @@
+<div class="bg-white rounded-[0.6875rem] p-4 mb-4 border border-gray-100 flex flex-col gap-2">
+  <div class="flex justify-between items-start">
+    <div class="flex items-baseline gap-2">
+      <span class="text-gray-500 text-[0.75rem] font-medium">Amount</span>
+      <span class="text-green-600 text-[0.6875rem] font-bold">{{ formatAmount(purchase.amount) }}</span>
+    </div>
+
+    <div class="flex items-baseline gap-2">
+      <span class="text-gray-900 text-[0.6875rem] font-bold">€ {{ formatPrice(purchase.price) }}</span>
+    </div>
+
+    <div class="text-gray-400 text-[0.75rem]">
+      {{ formatDate(purchase.date) }}
+    </div>
+  </div>
+  <span class="text-gray-500 text-[0.875rem]">Wallet from: {{ purchase.walletFrom }}</span>
+  <span class="text-gray-500 text-[0.875rem] mb-1">Wallet to: {{ purchase.walletTo }}</span>
+</div>

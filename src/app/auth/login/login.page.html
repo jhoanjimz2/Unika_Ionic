@@ -1,0 +1,116 @@
+<app-header></app-header>
+<ion-content>
+  <div class="login">
+    <div class="login__body">
+      <span class="login__spacer"></span>
+
+      <div class="login__header">
+        <label class="login__title">Welcome</label>
+        <label class="login__subtitle">Login or register</label>
+      </div>
+
+      <form
+        [formGroup]="formLogin"
+        id="formLogin"
+        (ngSubmit)="phoneCheckFuntion()"
+        autocomplete="off"
+        class="phone-form"
+      >
+        <label class="phone-form__label">Phone number</label>
+
+        <div class="phone-form__row">
+          <div class="phone-form__prefix">
+            <img
+              src="https://flagcdn.com/h40/{{ codeCountry | lowercase }}.png"
+              class="phone-form__flag"
+            />
+            <ion-select
+              interface="popover"
+              toggleIcon="caret-down-outline"
+              formControlName="phonePrefix"
+              placeholder="Paese"
+              name="phonePrefix"
+              class="phone-form__select"
+              (ionChange)="getCountryCode(formLogin.controls['phonePrefix'].value)"
+            >
+              <ion-select-option
+                *ngFor="let country of countries"
+                [value]="country.phonePrefix"
+              >
+                {{ country.phonePrefix }} {{ country.code }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+
+          <div class="phone-form__number">
+            <input
+              type="number"
+              formControlName="phone"
+              name="phone"
+              placeholder="Phone number"
+              class="phone-form__input"
+            />
+          </div>
+        </div>
+
+        <div class="pin-section" *ngIf="phoneCheck">
+          <label class="pin-section__label">PIN</label>
+          <div class="pin-section__inputs">
+            <ng-container formArrayName="pin">
+              <input
+                *ngFor="let ctrl of pinControls.controls; let i = index"
+                #pinInput
+                [formControlName]="i"
+                type="{{ showPin ? 'text' : 'password' }}"
+                maxlength="1"
+                class="pin-section__digit"
+                (input)="onInput($event, i)"
+                (keydown)="onKeyDown($event, i)"
+              />
+            </ng-container>
+            <ion-icon
+              [name]="showPin ? 'eye-outline' : 'eye-off-outline'"
+              class="pin-section__toggle"
+              (click)="showPin = !showPin"
+            ></ion-icon>
+          </div>
+
+          <button
+            [disabled]="!formLogin.valid"
+            [ngClass]="{ 'pin-section__submit--disabled': !formLogin.valid }"
+            type="submit"
+            class="pin-section__submit"
+          >
+            Login
+          </button>
+        </div>
+
+        <div class="forgot-pin" *ngIf="phoneCheck">
+          <label class="forgot-pin__label">Forgot your PIN?</label>
+          <label class="forgot-pin__link" (click)="changePin()">
+            Click here to recover it
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <div class="login__footer" *ngIf="!phoneCheck">
+      <button
+        type="submit"
+        form="formLogin"
+        [disabled]="!formLogin.valid"
+        [ngClass]="!formLogin.valid ? 'verify-btn--disabled' : 'verify-btn--active'"
+        class="verify-btn"
+      >
+        {{ 'Verify' }}
+      </button>
+
+      <div class="login__register">
+        <label class="login__register-label">Non hai un account in Unika?</label>
+        <label class="login__register-link" (click)="goToRegister(true)">
+          Crealo adesso
+        </label>
+      </div>
+    </div>
+  </div>
+</ion-content>

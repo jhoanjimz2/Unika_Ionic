@@ -1,0 +1,92 @@
+<div class="phase-card my-4 w-[17.063rem] p-4 bg-blanco rounded-[1.063rem] shadow-lg flex flex-col gap-8">
+  <!-- Badge Label -->
+  <div class="corner-ribbon" [ngClass]="badgeClass">
+    <span>{{ phaseStatus }}</span>
+  </div>
+
+  <!-- Header -->
+  <div class="w-full flex flex-col gap-2">
+    <h1 class="text-[1.75rem] font-bold text-center text-negro">{{ phaseTitle }}</h1>
+    <span class="text-[1.063rem] text-center text-grisOscuro">{{ dateRange }}</span>
+  </div>
+
+  <!-- Details -->
+  <div class="w-full flex flex-col gap-2">
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Phase bonus</label>
+      <label class="subtitle">{{ phase.bonusPercent }}%</label>
+    </div>
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Bonus receiving months</label>
+      <label class="subtitle">{{ phase.bonusMonths }}</label>
+    </div>
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Token availability</label>
+      <label class="subtitle">{{ phase.availableTokens }}</label>
+    </div>
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Token price</label>
+      <label class="subtitle">{{ formattedTokenPrice }}</label>
+    </div>
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Min. Purchase</label>
+      <label class="subtitle">{{ formattedMinPurchase }}</label>
+    </div>
+    <div class="w-full flex flex-row items-center justify-between">
+      <label class="title">Bonus Community</label>
+      <label class="subtitle">{{ passaparolaPercentage }}%</label>
+    </div>
+  </div>
+
+  <!-- Actions - Closed (Solo Share) -->
+  <div class="w-full" *ngIf="phaseType === 'closed'">
+    <button
+      class="center w-full h-[3rem] rounded-[1.5rem] bg-rojo text-blanco font-bold text-[0.875rem]"
+      (click)="onShare()"
+    >
+      <ion-icon name="share-social-outline"></ion-icon>
+      Share
+    </button>
+  </div>
+
+  <!-- Actions - Current (Share + Calculator + Buy now) -->
+  <div class="w-full flex flex-row gap-2">
+    <button
+      class="center w-[3rem] h-[3rem] rounded-[1.5rem] bg-rojo text-blanco"
+      (click)="onShare()"
+    >
+      <ion-icon name="share-social-outline"></ion-icon>
+    </button>
+    <button
+      class="center w-[3rem] h-[3rem] rounded-[1.5rem] bg-verde text-blanco"
+      (click)="download()"
+    >
+      <ion-icon name="cloud-download-outline"></ion-icon>
+    </button>
+    <button
+      class="w-[calc(100%-6.5rem)] h-[3rem] rounded-[1.5rem] bg-rojo text-blanco font-bold text-[0.875rem]"
+      (click)="buyNow()"
+    >
+      Buy now
+    </button>
+  </div>
+
+</div>
+
+
+
+<ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false">
+  <ng-template>
+    <ion-content class="ion-padding" scroll-y="false">
+      <div *ngFor="let whitepaper of availableWhitepapers; let i = index"
+           (click)="handleDownload(whitepaper)"
+           class="cursor-pointer w-auto flex flex-row gap-2 justify-between items-center"
+           [ngClass]="{ 'mb-2': i !== availableWhitepapers.length - 1 }">
+
+        <img src="https://flagcdn.com/h20/{{ whitepaper.country | lowercase }}.png"
+             class="h-8 w-auto object-contain rounded-md">
+        <ion-icon name="cloud-download-outline" class="text-[1.5rem] text-vinotinto"></ion-icon>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-popover>

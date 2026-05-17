@@ -1,0 +1,26 @@
+<div class="tabs">
+  <button
+    class="tabs__item"
+    [class.tabs__item--active]="activeTab === 'price'"
+    (click)="selectTab('price')">
+    Price
+  </button>
+  <button
+    class="tabs__item"
+    [class.tabs__item--active]="activeTab === 'info'"
+    (click)="selectTab('info')">
+    Info
+  </button>
+  <button
+    class="tabs__item"
+    [class.tabs__item--active]="activeTab === 'open-orders'"
+    (click)="selectTab('open-orders')">
+    Open orders
+  </button>
+  <button
+    class="tabs__item"
+    [class.tabs__item--active]="activeTab === 'closed-orders'"
+    (click)="selectTab('closed-orders')">
+    Closed orders
+  </button>
+</div>

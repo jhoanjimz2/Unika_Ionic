@@ -1,0 +1,116 @@
+.exchange {
+  background-color: #FBFBFE;
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem; // 8px
+  padding: 0.625rem; // 10px
+
+  &__header {
+    width: 100%;
+    text-align: center;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 1.25rem; // 20px
+
+    &--buy {
+      color: #0B9C28;
+    }
+
+    &--sell {
+      color: #B70000;
+    }
+  }
+
+  &__empty {
+    grid-column: span 2 / span 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem; // 48px 16px
+  }
+
+  &__empty-text {
+    color: #6B6B6B;
+    font-size: 1rem; // 16px
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; // 10px
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; // 10px
+  }
+
+  &__footer {
+    grid-column: span 2 / span 2;
+    text-align: center;
+  }
+
+  &__button {
+    background-color: transparent;
+    padding-bottom: 0.1875rem; // 3px
+    border: none;
+    border-bottom: 0.125rem solid #201C1C; // 2px
+    font-weight: 700;
+    font-size: 0.875rem; // 14px
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:active {
+      opacity: 0.5;
+    }
+  }
+}
+
+.trade-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem; // 16px
+  padding: 1rem; // 16px
+
+  &__button {
+    width: 100%;
+    height: 2.6875rem; // 43px
+    border-radius: 0.5rem; // 8px
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.125rem; // 18px
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &--buy {
+      background-color: #1E9A00;
+    }
+
+    &--sell {
+      background-color: #B70000;
+    }
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}

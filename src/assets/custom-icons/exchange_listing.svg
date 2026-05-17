@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="41" height="41" viewBox="0 0 41 41">
+  <g id="Group_37439" data-name="Group 37439" transform="translate(-166 -2225)">
+    <g id="Ellipse_636" data-name="Ellipse 636" transform="translate(166 2225)" fill="none" stroke="#fff" stroke-width="1">
+      <circle cx="20.5" cy="20.5" r="20.5" stroke="none"/>
+      <circle cx="20.5" cy="20.5" r="20" fill="none"/>
+    </g>
+    <g id="Group_37438" data-name="Group 37438" transform="translate(172.653 2234.895)">
+      <path id="Icon_awesome-long-arrow-alt-right" data-name="Icon awesome-long-arrow-alt-right" d="M14.548,13.507H.556A.556.556,0,0,0,0,14.063v2.595a.556.556,0,0,0,.556.556H14.548v2.134a1.112,1.112,0,0,0,1.9.786l3.988-3.988a1.112,1.112,0,0,0,0-1.573l-3.988-3.988a1.112,1.112,0,0,0-1.9.786Z" transform="translate(0 -10.258)" fill="none" stroke="#fff" stroke-width="1"/>
+      <path id="Icon_awesome-long-arrow-alt-right-2" data-name="Icon awesome-long-arrow-alt-right" d="M6.212,17.214H20.2a.556.556,0,0,0,.556-.556V14.063a.556.556,0,0,0-.556-.556H6.212V11.372a1.112,1.112,0,0,0-1.9-.786L.326,14.574a1.112,1.112,0,0,0,0,1.573l3.988,3.988a1.112,1.112,0,0,0,1.9-.786Z" transform="translate(6.624 -0.054)" fill="none" stroke="#fff" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,336 @@
+ion-select::part(icon) {
+  color: gray;
+  position: absolute;
+  right: 0;
+}
+
+ion-range {
+  padding: 0;
+  --knob-background: var(--color-vinotinto);
+  --bar-background-active: var(--color-vinotinto);
+  --bar-background: #eef3fc;
+  --bar-height: 12px;
+  --bar-border-radius: 6px;
+  --pin-color: #ffffff;
+}
+
+.buy-nik {
+  &__token-card {
+    border: solid 1px #e8f2f8;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 10px 15px;
+  }
+
+  &__token-price-label {
+    color: #414141;
+    font-size: 11px;
+  }
+
+  &__grid {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  &__row {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  &__col {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  &__currency-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-negro);
+  }
+
+  &__price-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-negro);
+  }
+
+  &__col--right {
+    text-align: right;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  &__country-select-col {
+    background: #eef3fc;
+    border-radius: 8px;
+    padding: 0;
+    padding-right: 5px;
+  }
+
+  &__available-tokens-col {
+    text-align: center;
+    padding: 0;
+  }
+
+  &__available-tokens-label {
+    font-size: 12px;
+    color: var(--color-negro);
+  }
+
+  &__available-tokens-value {
+    color: var(--color-negro);
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  &__leverage-label {
+    font-size: 14px;
+    color: #6d6d6d;
+  }
+
+  &__authorized-label {
+    font-size: 14px;
+    color: #1e9a00;
+    font-weight: bold;
+  }
+
+  &__range-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__range-control--right {
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__range-col {
+    padding-top: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  &__increase-leverage-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__send-request-btn {
+    width: 90px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 12px;
+    text-transform: none;
+    --background: var(--color-negro);
+    --background-activated: var(--color-negro);
+    --background-activated-opacity: 1;
+    --background-focused: var(--color-negro);
+    --background-focused-opacity: 1;
+    --background-hover: var(--color-negro);
+    --background-hover-opacity: 1;
+    --padding-bottom: 0;
+    --padding-top: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+    --border-radius: 8px;
+  }
+
+  &__investment-card {
+    box-shadow: none;
+    padding: 20px 0;
+    margin: 0;
+    background: var(--color-negro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+  }
+
+  &__investment-label {
+    font-size: 12px;
+    color: #ffffff;
+  }
+
+  &__investment-value-container {
+    width: 295px;
+    height: 43px;
+    background: #eef3fc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px;
+    padding: 5px;
+  }
+
+  &__investment-amount {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-negro);
+  }
+
+  &__investment-currency {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--color-negro);
+  }
+
+  &__details-card {
+    background: #ffffff;
+    border-radius: 17px;
+    border: solid 1px #e8f2f8;
+    box-shadow: none;
+    padding: 15px;
+  }
+
+  &__details-grid {
+    padding: 0;
+    margin: 0;
+  }
+
+  &__details-grid--margin-top {
+    padding: 0;
+    margin: 0;
+    margin-top: 10px;
+  }
+
+  &__details-col {
+    display: flex;
+    align-items: center;
+  }
+
+  &__details-col--end {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+  }
+
+  &__detail-label {
+    font-size: 14px;
+    color: #6d6d6d;
+  }
+
+  &__detail-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-negro);
+  }
+
+  &__info-icon {
+    margin-left: 5px;
+    margin-top: 2px;
+    font-size: 16px;
+  }
+
+  &__total-tokens-value {
+    font-size: 18px;
+    color: var(--color-negro);
+    font-weight: bold;
+  }
+
+  &__total-purchase-value {
+    font-size: 18px;
+    color: var(--color-negro);
+    font-weight: 600;
+  }
+
+  &__wallet-label {
+    font-size: 10px;
+    color: #6d6d6d;
+    font-weight: 600;
+  }
+
+  &__wallet-amount {
+    font-size: 14px;
+    color: var(--color-negro);
+    font-weight: bold;
+  }
+
+  &__wallet-available {
+    font-size: 12px;
+    color: #6d6d6d;
+    font-weight: 600;
+  }
+
+  &__wallet-col {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding-right: 0;
+  }
+
+  &__buy-now-btn {
+    width: 162px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    --background: var(--color-negro);
+    --background-activated: var(--color-negro);
+    --background-activated-opacity: 1;
+    --background-focused: var(--color-negro);
+    --background-focused-opacity: 1;
+    --background-hover: var(--color-negro);
+    --background-hover-opacity: 1;
+    --padding-bottom: 0;
+    --padding-top: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+    --border-radius: 24px;
+  }
+
+  &__input-container {
+    height: 43px;
+    border-radius: 8px;
+    background: #eef3fc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__input-field {
+    border: none;
+    font-size: 15px;
+    color: #223d7f;
+    background: transparent;
+    height: 100%;
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 280px;
+    outline: none;
+
+    &::placeholder {
+      color: #223d7f;
+      opacity: 0.7;
+    }
+  }
+
+  &__input-currency {
+    color: var(--color-negro);
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  &__input-row {
+    padding-top: 10px;
+  }
+
+  input:focus {
+    outline: none;
+  }
+}

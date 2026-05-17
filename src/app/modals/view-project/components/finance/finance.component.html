@@ -1,0 +1,157 @@
+<div class="w-full flex flex-col bg-transparent gap-3 pb-8">
+
+  <app-content-renderer
+    class="block mt-[0.6875rem] px-4"
+    [sections]="project?.metadataFinanceInformation?.infornmation"
+  ></app-content-renderer>
+
+  <div class="flex flex-row justify-between gap-2 px-4">
+
+    <div class="w-full h-[4.9375rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-blanco">
+      <span class="text-[1rem] text-negro font-medium">issued quota tokens</span>
+      <span class="text-[1rem] text-vinotinto font-bold">{{ (project?.tokensAvailable ?? 0) + (project?.tokensSold ?? 0)  | formattNumber:5  }}</span>
+    </div>
+    <div class="w-full h-[4.9375rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-blanco">
+      <span class="text-[1rem] text-negro font-medium">initial sale price</span>
+      <span class="text-[1rem] text-vinotinto font-bold">€ {{ (project?.price ?? 0) | formattNumber }}</span>
+    </div>
+
+  </div>
+
+  <div class="flex flex-row justify-between gap-2 px-4">
+
+    <div class="w-full h-[4.9375rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-blanco">
+      <span class="text-[1rem] text-negro font-medium">total token value</span>
+      <span class="text-[1rem] text-vinotinto font-bold">€ {{ (project?.totalValue ?? 0) | formattNumber }}</span>
+    </div>
+    <div class="w-full h-[4.9375rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-blanco">
+      <span class="text-[1rem] text-negro font-medium">revenue shared</span>
+      <span class="text-[1rem] text-vinotinto font-bold">{{ project?.sharePercentage ?? 0 | formattNumber}}%</span>
+    </div>
+
+  </div>
+
+
+  <div class="px-4">
+    <app-grafic-token-distribution
+      [tokenDistribution]="project?.metadataFinanceInformation?.tokenDistribution"
+    ></app-grafic-token-distribution>
+  </div>
+
+  <section class="bg-blanco flex flex-col gap-4 px-4 mt-4">
+
+
+    <h1 class="text-[1rem] text-negro font-bold text-center">Earning simulation</h1>
+
+    <div class="grid grid-cols-3 gap-2">
+      @for (option of options; track option.id) {
+        <button
+          (click)="selectOption(option)"
+          [ngClass]="{
+            'flex-shrink-0 h-[2.4375rem] rounded-[1.25rem] text-[1rem] flex justify-center items-center col-span-1': true,
+            'bg-vinotinto text-blanco': isSelected(option.id),
+            'bg-grisClaro text-negro': !isSelected(option.id)
+          }"
+        >
+          {{ option.title }}
+        </button>
+      }
+    </div>
+
+    <p class="text-base text-negro leading-relaxed text-justify">{{selectedOption?.parrafo}}</p>
+
+
+    <div class="grid grid-cols-3 gap-2">
+
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">Monthly revenue</span>
+        <span class="text-[1rem] text-vinotinto font-bold">€ {{earningDistribution?.monthly_revenue_est ?? 0 | formattNumber}}</span>
+      </div>
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">Shared %</span>
+        <span class="text-[1rem] text-vinotinto font-bold">{{earningDistribution?.revenue_shared_percentage ?? 0 | formattNumber}}%</span>
+      </div>
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">Shared €</span>
+        <span class="text-[1rem] text-vinotinto font-bold">€ {{earningDistribution?.revenue_shared ?? 0  | formattNumber}}</span>
+      </div>
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">Token issued</span>
+        <span class="text-[1rem] text-vinotinto font-bold">{{earningDistribution?.total_token_issued ?? 0 | formattNumber:5}}</span>
+      </div>
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">€/Quota</span>
+        <span class="text-[1rem] text-vinotinto font-bold">€ {{earningDistribution?.revenue_quota ?? 0  | formattNumber}}</span>
+      </div>
+      <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+        <span class="text-[1rem] text-negro font-medium">Initial price</span>
+        <span class="text-[1rem] text-vinotinto font-bold">€ {{earningDistribution?.revenue_quota_price ?? 0  | formattNumber}}</span>
+      </div>
+
+    </div>
+
+    <div class="flex flex-row gap-2">
+
+      <div class="w-full h-[5.1875rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-vinotinto">
+        <span class="text-[1rem] text-blanco font-medium">Monthly earning %</span>
+        <span class="text-[1rem] text-blanco font-bold">{{earningDistribution?.monthly_earning_percentage  ?? 0 | formattNumber}}%</span>
+      </div>
+      <div class="w-full h-[5.1875rem] rounded-[0.875rem] flex flex-col items-center justify-center shadow-lg bg-vinotinto">
+        <span class="text-[1rem] text-blanco font-medium">Yearly earning %</span>
+        <span class="text-[1rem] text-blanco font-bold">{{earningDistribution?.yearly_earning_percentage  ?? 0 | formattNumber}}%</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <swiper-container
+    #swiper
+    class="swiper-phases"
+    init="false"
+  >
+    <swiper-slide *ngFor="let phase of project?.allMetadataStages">
+      <app-phase-card
+        [passaparolaPercentage]="project?.passaparolaPercentage"
+        [metadataCountry]="project?.metadataCountry"
+        [phase]="phase">
+      </app-phase-card>
+    </swiper-slide>
+  </swiper-container>
+
+
+
+  <div class="content-footer">
+
+    <div class="w-full grid grid-cols-2 gap-2">
+      <div class="col-span-1 flex flex-row gap-2 items-center justify-center">
+        <ion-icon class="text-[3rem]" name="exchange-listing"></ion-icon>
+        <div class="flex flex-col gap-0 text-left">
+          <span class="text-[1rem] text-blanco font-normal">Exchange listing</span>
+          <span class="text-[1.25rem] text-blanco font-bold">{{ project?.exchangeRepresentation ?? '00/00/0000' | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+      <div class="col-span-1 flex flex-row gap-2 items-center justify-center">
+        <ion-icon class="text-[3rem]" name="listing-price"></ion-icon>
+        <div class="flex flex-col gap-0 text-left">
+          <span class="text-[1rem] text-blanco font-normal">Listing price</span>
+          <span class="text-[1.25rem] text-blanco font-bold">€ {{ project?.firstExchangePrice ?? 0 | formattNumber }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full grid grid-cols-1">
+      <div class="col-span-1 flex flex-row gap-2 items-center justify-center">
+        <ion-icon class="text-[3rem]" name="price-increment"></ion-icon>
+        <div class="flex flex-col gap-0 text-left">
+          <span class="text-[1rem] text-blanco font-normal">Price increment</span>
+          <span class="text-[1.25rem] text-blanco font-bold">{{ project?.percentageIncrease ?? 00 | formattNumber }}%</span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+</div>

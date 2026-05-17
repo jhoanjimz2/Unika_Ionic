@@ -1,0 +1,35 @@
+<ion-content>
+  <div class="w-full h-full px-[2.25rem] py-[2.75rem] bg-[#f9f9f9] flex flex-col gap-[1.25rem]">
+
+    <div class="w-full h-[4.563rem] bg-white px-[.938rem] rounded-[1.563rem] flex justify-between items-center">
+      <div class="flex flex-row gap-2 justify-start items-center">
+        <ion-icon name="card-outline" class="text-vinotinto text-[2.5rem]"></ion-icon>
+        <span class="font-bold text-[1.25rem] text-vinotinto">Unika Card</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="text-vinotinto text-[1.5rem]"></ion-icon>
+    </div>
+    <div (click)="modalQrScan()" class="w-full h-[4.563rem] bg-white px-[.938rem] rounded-[1.563rem] flex justify-between items-center">
+      <div class="flex flex-row gap-2 justify-start items-center">
+        <ion-icon name="qr-code-outline" class="text-vinotinto text-[2.5rem]"></ion-icon>
+        <span class="font-bold text-[1.25rem] text-vinotinto">Scansione codice Qr</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="text-vinotinto text-[1.5rem]"></ion-icon>
+    </div>
+    <div (click)="modalContacts()" class="w-full h-[4.563rem] bg-white px-[.938rem] rounded-[1.563rem] flex justify-between items-center">
+      <div class="flex flex-row gap-2 justify-start items-center">
+        <ion-icon name="people-outline" class="text-vinotinto text-[2.5rem]"></ion-icon>
+        <span class="font-bold text-[1.25rem] text-vinotinto">Scegli Amici</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="text-vinotinto text-[1.5rem]"></ion-icon>
+    </div>
+    <div (click)="modalWalletId()" class="w-full h-[4.563rem] bg-white px-[.938rem] rounded-[1.563rem] flex justify-between items-center">
+      <div class="flex flex-row gap-2 justify-start items-center">
+        <ion-icon name="keypad-outline" class="text-vinotinto text-[2.5rem]"></ion-icon>
+        <span class="font-bold text-[1.25rem] text-vinotinto">Digita Wallet ID</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="text-vinotinto text-[1.5rem]"></ion-icon>
+    </div>
+
+
+  </div>
+</ion-content>

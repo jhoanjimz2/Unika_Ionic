@@ -1,0 +1,226 @@
+<app-header
+  [profile]="true"
+  [backIcon]="true"
+  [modalDismiss]="true"
+  [logo]="false"
+></app-header>
+
+<ion-content>
+  <ion-card class="buy-nik__token-card">
+    <span class="buy-nik__token-price-label">Token price</span>
+    <br />
+    <ion-grid class="buy-nik__grid">
+      <ion-row class="buy-nik__row">
+        <ion-col size="6" class="buy-nik__col">
+          <span class="buy-nik__currency-label">
+            {{ "€/ATM" }}
+          </span>
+        </ion-col>
+        <ion-col size="6" class="buy-nik__col--right">
+          <span class="buy-nik__price-value">
+            {{ getProjectPrice() }}
+          </span>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid class="buy-nik__grid">
+      <ion-row class="buy-nik__row">
+        <ion-col size="7" class="buy-nik__country-select-col">
+          <ion-select
+            interface="popover"
+            toggleIcon="caret-down-outline"
+            style="padding-left: 10px"
+            [(ngModel)]="selectedProjectId"
+            (ionChange)="onProjectChange($event)"
+          >
+            <ion-select-option
+              [value]="project.id"
+              *ngFor="let project of allProjects"
+              >{{ project.name }}</ion-select-option
+            >
+          </ion-select>
+        </ion-col>
+        <ion-col size="5" class="buy-nik__available-tokens-col">
+          <span class="buy-nik__available-tokens-label">{{
+            "available tokens"
+          }}</span>
+          <br />
+          <span class="buy-nik__available-tokens-value">{{
+            project.tokensAvailable || 0
+          }}</span>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="buy-nik__input-row">
+        <ion-col size="12" class="buy-nik__input-container">
+          <input
+            class="buy-nik__input-field"
+            placeholder="0,00"
+            [(ngModel)]="investmentAmount"
+            (input)="formatCurrency($event)"
+            (focus)="onInputFocus($event)"
+            type="text"
+            inputmode="numeric"
+          />
+          <span class="buy-nik__input-currency">{{ "€/ATM" }}</span>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid class="buy-nik__grid">
+      <ion-row class="buy-nik__row">
+        <ion-col size="6"
+          ><span class="buy-nik__leverage-label">{{
+            "Leverage"
+          }}</span></ion-col
+        >
+        <ion-col size="6" class="buy-nik__col--right"
+          ><span class="buy-nik__authorized-label">{{
+            "autorized " + leverageValue
+          }}</span></ion-col
+        >
+      </ion-row>
+
+      <ion-row class="buy-nik__row">
+        <ion-col size="6" class="buy-nik__range-control">1</ion-col>
+
+        <ion-col size="6" class="buy-nik__range-control--right">{{
+          getUserLevelRange()
+        }}</ion-col>
+      </ion-row>
+      <ion-row class="buy-nik__row">
+        <ion-col size="12" class="buy-nik__range-col">
+          <ion-range
+            aria-label="Range with pin"
+            [pin]="true"
+            [pinFormatter]="pinFormatter"
+            [min]="1"
+            [max]="getUserLevelRange()"
+            [(ngModel)]="leverageValue"
+            (ionChange)="onLeverageChange($event)"
+          ></ion-range>
+        </ion-col>
+      </ion-row>
+      <ion-row class="buy-nik__row">
+        <ion-col size="6" class="buy-nik__increase-leverage-label">{{
+          "Increase leverage level"
+        }}</ion-col>
+
+        <ion-col size="6" class="buy-nik__range-control--right">
+          <ion-button
+            size="small"
+            class="buy-nik__send-request-btn"
+            (click)="sendLeverageRequest()"
+            >Send request</ion-button
+          >
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+
+  <ion-card class="buy-nik__investment-card">
+    <div>
+      <span class="buy-nik__investment-label">{{
+        "Your investment value"
+      }}</span>
+
+      <div class="buy-nik__investment-value-container">
+        <span class="buy-nik__investment-amount">{{
+          calculateInvestmentValue()
+        }}</span>
+        <span class="buy-nik__investment-currency">€/ATM</span>
+      </div>
+    </div>
+  </ion-card>
+
+  <ion-card class="buy-nik__details-card">
+    <ion-grid class="buy-nik__details-grid">
+      <ion-row>
+        <ion-col size="8" class="buy-nik__details-col"
+          ><span class="buy-nik__detail-label">{{ "Community bonus" }}</span>
+          <ion-icon
+            name="information-circle-outline"
+            class="buy-nik__info-icon"
+          ></ion-icon
+        ></ion-col>
+        <ion-col size="4" class="buy-nik__details-col--end"
+          ><span class="buy-nik__detail-value">{{ "5%" }}</span></ion-col
+        >
+      </ion-row>
+      <ion-row>
+        <ion-col size="8" class="buy-nik__details-col"
+          ><span class="buy-nik__detail-label">{{ "Country fees" }}</span>
+        </ion-col>
+        <ion-col size="4" class="buy-nik__details-col--end"
+          ><span class="buy-nik__detail-value">{{ "66%" }}</span></ion-col
+        >
+      </ion-row>
+      <ion-row>
+        <ion-col size="8" class="buy-nik__details-col"
+          ><span class="buy-nik__detail-label">{{
+            "Country token commissions"
+          }}</span></ion-col
+        >
+        <ion-col size="4" class="buy-nik__details-col--end"
+          ><span class="buy-nik__detail-value">{{ "3%" }}</span></ion-col
+        >
+      </ion-row>
+      <ion-row>
+        <ion-col size="8" class="buy-nik__details-col"
+          ><span class="buy-nik__detail-label">{{ "International fees" }}</span>
+        </ion-col>
+        <ion-col size="4" class="buy-nik__details-col--end"
+          ><span class="buy-nik__detail-value">{{ "4%" }}</span></ion-col
+        >
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid class="buy-nik__details-grid--margin-top">
+      <ion-row>
+        <ion-col size="6" class="buy-nik__details-col"
+          ><span class="buy-nik__detail-label">{{ "Total Tokens" }}</span>
+        </ion-col>
+        <ion-col size="6" class="buy-nik__details-col--end"
+          ><span class="buy-nik__detail-label">{{ "Total Purchase" }}</span>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6" class="buy-nik__details-col"
+          ><span class="buy-nik__total-tokens-value">{{
+            calculateTotalTokens()
+          }}</span>
+        </ion-col>
+        <ion-col size="6" class="buy-nik__details-col--end"
+          ><span class="buy-nik__total-purchase-value"
+            >{{ getTotalPurchaseAmount() }}€/ATM</span
+          >
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid class="buy-nik__details-grid">
+      <ion-row>
+        <ion-col size="4">
+          <span class="buy-nik__wallet-label">{{ "Your wallet" }}</span>
+          <br />
+          <span class="buy-nik__wallet-amount"
+            >{{ getWalletAmount() | formattNumber }} €</span
+          >
+          <br />
+          <span class="buy-nik__wallet-available">{{ "Available" }}</span>
+        </ion-col>
+
+        <ion-col size="8" class="buy-nik__wallet-col">
+          <ion-button
+            size="small"
+            class="buy-nik__buy-now-btn"
+            (click)="processPayToken()"
+            [disabled]="!isBuyButtonEnabled()"
+            >{{ "Buy now" }}</ion-button
+          >
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>

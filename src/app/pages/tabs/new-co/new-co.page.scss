@@ -1,0 +1,13 @@
+ion-content {
+  --padding-bottom: 3rem;
+  --background: #FBFBFE;
+}
+
+::ng-deep ion-select::part(icon) {
+  position: absolute;
+  right: 0rem;
+  color: var(--color-vinotinto) !important;
+}
+::ng-deep ion-select {
+  position: relative;
+}

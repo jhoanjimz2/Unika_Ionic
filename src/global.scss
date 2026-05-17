@@ -1,0 +1,220 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+html {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+:root {
+  --ion-dynamic-font: initial;
+
+  --color-vinotinto: #b70000;
+  --color-negro: #000000;
+  --color-blanco: #ffffff;
+  --color-verde: #1e9a00;
+  --color-rojo: #ef0000;
+  --color-gris: #6c757d;
+  --color-grisClaro: #e8e8e8;
+  --color-grisOscuro: #6d6d6d;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/static/OpenSans-Light.ttf");
+  format: "truetype";
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/static/OpenSans-Regular.ttf");
+  format: "truetype";
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/static/OpenSans-SemiBold.ttf");
+  format: "truetype";
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/static/OpenSans-Bold.ttf");
+  format: "truetype";
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/static/OpenSans-ExtraBold.ttf");
+  format: "truetype";
+  font-weight: 800;
+  font-style: normal;
+}
+
+html,
+body {
+  background-color: white;
+  font-family: "Open Sans" /* !important */;
+
+  ion-label,
+  ion-text,
+  label,
+  span,
+  p {
+    color: var(--color-dark);
+    font-family: "Open Sans" /* !important */;
+  }
+
+  input {
+    background: #ffffff;
+    font-family: "Open Sans" /* !important */;
+  }
+
+  ion-tab-button,
+  ion-button,
+  section,
+  ion-title,
+  ion-col {
+    font-family: "Open Sans" !important;
+  }
+}
+
+ion-button {
+  --text-transform: capitalize;
+  --box-shadow: none;
+}
+.header-safe-area {
+  padding-top: env(safe-area-inset-top);
+}
+ion-modal.radius-modals::part(content) {
+  border-radius: 20px 20px 0 0 !important;
+  overflow: hidden !important;
+  --backdrop-opacity: 0.5;
+}
+.modal-65vh {
+  --height: 65vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+.modal-75vh {
+  --height: 75vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+.modal-50vh {
+  --height: 50vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+.modal-60vh {
+  --height: 60vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+.modal-100vh {
+  --height: 100% !important;
+  --width: 100% !important;
+  align-items: flex-end !important;
+  --background: rgba(0, 0, 11, 0.5);
+  --backdrop-opacity: 0.3;
+}
+.modal-100vh-no-radius {
+  --height: 100vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  // --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+ion-menu.full-width-menu {
+  --width: 100% !important;
+}
+
+input[type="password"] {
+  -webkit-text-security: square;
+}
+
+.textarea-fill-outline.sc-ion-textarea-md-h {
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: italic;
+  --border-color: #d1d5db;
+  --color: black;
+  --background: white;
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: 0.75rem;
+}
+.textarea-disabled.sc-ion-textarea-md-h {
+  opacity: 1;
+  --border-color: #d1d5db !important;
+  --color: black !important;
+  --background: #d1d5db !important;
+}
+.input-fill-outline.sc-ion-input-md-h {
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: italic;
+  --border-color: #d1d5db;
+  --color: black;
+  --background: white;
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: 0.75rem;
+}
+.input-disabled.sc-ion-input-md-h {
+  opacity: 1;
+  --border-color: #d1d5db !important;
+  --color: black !important;
+  --background: #d1d5db !important;
+}
+.modal-detail-project {
+  --height: 90vh !important;
+  align-items: flex-end !important;
+  --background: #ffffff;
+  --backdrop-opacity: 0.3;
+  --border-radius: 1.875rem 1.875rem 0px 0px;
+}

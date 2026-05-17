@@ -1,0 +1,39 @@
+<app-header [profile]="true" [community]="true"></app-header>
+<ion-content>
+
+  <section class="w-full px-[1.5rem] pt-[1.5rem]">
+    <label class="text-[1.6rem] pl-[1rem]">
+      Hello,
+      <span class="text-[#212746] font-bold">{{user.profile?.name}}!</span>
+    </label>
+
+    <app-wallet-saldo></app-wallet-saldo>
+
+  </section>
+
+  <section class="w-full px-[1.5rem]">
+    <app-wallet-distribution></app-wallet-distribution>
+  </section>
+
+  <section class="w-full px-[1.5rem]">
+    <app-all-quotas></app-all-quotas>
+  </section>
+
+  <section class="w-full px-[1.5rem]">
+    <app-publicity></app-publicity>
+  </section>
+
+  <section class="w-full px-[1.5rem]">
+    <app-mapa></app-mapa>
+  </section>
+
+  <section class="w-full px-[1.5rem] pt-4">
+    <app-list-projects-stages
+      [allProjectsStages]="allProjectsStages"
+      [showButtonAll]="true"
+      [buttons]="false"
+    ></app-list-projects-stages>
+  </section>
+
+
+</ion-content>

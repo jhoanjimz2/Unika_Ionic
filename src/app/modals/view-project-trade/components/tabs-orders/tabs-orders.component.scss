@@ -1,0 +1,26 @@
+.tabs {
+  display: flex;
+  padding: 0 1rem;
+  gap: 1.5rem;
+  justify-content: center;
+
+  &__item {
+    background: none;
+    border: none;
+    width: 8.063rem;
+    height: 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    background-color: transparent;
+    border-radius: 1rem;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &--active {
+      background-color: #E8E8E8;
+      color: #000;
+      font-weight: 600;
+    }
+  }
+}

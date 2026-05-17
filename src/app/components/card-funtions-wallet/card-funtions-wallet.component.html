@@ -1,0 +1,27 @@
+<card class="mt-[1rem] !bg-vinotinto !block !rounded-[2rem] !text-white !pb-6 !pt-6 !px-4">
+  <div class="grid grid-cols-4">
+    <!-- Botón -->
+    <div class="flex flex-col items-center gap-2 col-span-1" (click)="openModalActionsSend()">
+      <ion-icon name="unika-invia" class="w-[52px] h-[52px]"></ion-icon>
+      <span class="text-[.7rem] font-semibold text-white">Send</span>
+    </div>
+
+    <!-- Botón -->
+    <div class="flex flex-col items-center gap-2 col-span-1" (click)="openModalActionsReceive()">
+      <ion-icon name="unika-ricevi" class="w-[52px] h-[52px]"></ion-icon>
+      <span class="text-[.7rem] font-semibold text-white">Receive</span>
+    </div>
+
+    <!-- Botón -->
+    <div class="flex flex-col items-center gap-2 col-span-1" (click)="openModalMovements()">
+      <ion-icon name="unika-movements" class="w-[52px] h-[52px]"></ion-icon>
+      <span class="text-[.7rem] font-semibold text-white">Movements</span>
+    </div>
+
+    <!-- Botón -->
+    <div class="flex flex-col items-center gap-2 col-span-1" (click)="openModalWithdraw()">
+      <ion-icon name="unika-paga" class="w-[52px] h-[52px]"></ion-icon>
+      <span class="text-[.7rem] font-semibold text-white">Withdraw</span>
+    </div>
+  </div>
+</card>

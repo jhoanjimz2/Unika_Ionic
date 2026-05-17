@@ -1,0 +1,34 @@
+<app-header [border]="true" [backIcon]="true" [modalDismiss]="true">
+</app-header>
+<ion-content>
+  <div class="w-full h-full relative">
+    <div class="w-full h-auto absolute top-4 left-0 z-10 flex flex-col">
+      <!-- <input
+        #searchBar
+        placeholder="Cerca qui..."
+        class="px-4 mx-auto w-[95%] h-[2.6875rem] rounded-[1.75rem] bg-white shadow-md"
+        (input)="onInputChange($event)"
+      > -->
+
+      <!-- <div class="w-full flex gap-4 overflow-x-auto whitespace-nowrap scrollbar-hide mt-4 px-2">
+        <ion-chip
+          *ngFor="let category of categories"
+          class="
+            shrink-0 whitespace-nowrap px-4 py-2
+            bg-white shadow-md lowercase
+          "
+          [ngClass]="{'bg-white': !category.selected, 'bg-vinotinto text-white': category.selected}"
+          (click)="onCategorySelected(category)"
+        >
+          {{category.projectCategoryTranslation.description}}
+        </ion-chip>
+      </div> -->
+    </div>
+
+    <app-map
+      [height]="'100%'"
+      [allProjectsMap]="allProjectsMapDetail"
+      (clickOnMarker)="openProjectDetail($event)"
+    ></app-map>
+  </div>
+</ion-content>

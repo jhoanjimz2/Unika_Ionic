@@ -1,0 +1,154 @@
+.main-container {
+  height: calc(100vh - 3.125rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @media (max-height: 700px) {
+    height: 100vh;
+  }
+
+  &__form-pin {
+    margin-top: 1.25rem;
+
+    &__code {
+      margin-top: 0.938rem;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.625rem;
+      justify-items: center;
+    }
+
+    &__input {
+      height: 3.438rem;
+      max-width: 2.875rem;
+      border: solid 0.063rem;
+      padding: 0.188rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 0.563rem;
+      input {
+        border: none;
+        width: 100%;
+        text-align: center;
+        font-size: 2.125rem;
+        padding: 0;
+        background-color: transparent;
+      }
+    }
+
+    &__progress {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.625rem;
+    }
+
+    &__time {
+      margin-top: 0.75rem;
+      background-color: #ffffff;
+      width: 3.438rem;
+      height: 3.438rem;
+      border-radius: 6.25rem;
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &__text-resend {
+      color: var(--color-vinotinto);
+      font-weight: bold;
+    }
+
+    &__icon {
+      border: 0;
+      font-size: 1.875rem;
+    }
+
+    ion-button {
+      margin-top: 4.375rem;
+      text-transform: none;
+      height: 3.438rem;
+      max-width: 22rem;
+      --border-radius: 3.125rem;
+      --color: #ffffff;
+      --color-activated: #ffffff;
+      --background: var(--color-vinotinto);
+      --background-activated: var(--color-vinotinto);
+      --box-shadow: none;
+      width: 100%;
+    }
+  }
+
+  &--f-z-12 {
+    font-size: 0.75rem;
+  }
+
+  &--f-z-27 {
+    font-size: 1.688rem;
+  }
+
+  &--f-z-36 {
+    font-size: 2.25rem;
+  }
+
+  &--f-w-b {
+    font-weight: bold;
+  }
+
+  &--text-orange {
+    color: var(--color-vinotinto);
+    font-weight: bold;
+  }
+
+  &--items-center {
+    display: flex;
+    align-items: center;
+  }
+
+  &--m-b-50 {
+    margin-bottom: 3.125rem;
+  }
+
+  ion-card {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: none;
+    ion-card-header {
+      text-align: center;
+      padding-left: 1.875rem;
+      padding-right: 1.875rem;
+    }
+
+    ion-item {
+      border-bottom: solid 0.063rem;
+    }
+
+    ion-input {
+      --border-width: 0.188rem;
+    }
+  }
+
+  ion-grid {
+    padding: 0;
+    margin-top: 1.25rem;
+    ion-row {
+      padding: 0;
+    }
+  }
+
+  ion-checkbox {
+    --checkmark-color: #ffffff;
+    --checkbox-background: var(--color-vinotinto);
+    --checkbox-background-checked: var(--color-vinotinto);
+    --border-color-checked: var(--color-vinotinto);
+    --border-color: var(--color-vinotinto);
+  }
+
+  input:focus {
+    outline: none;
+  }
+}

@@ -1,0 +1,51 @@
+<div class="order-item">
+  <div class="order-item__contenedor">
+    <div class="order-item__avatar">
+      <img [src]="order.avatarUrl" class="order-item__avatar-img" alt="Order avatar">
+    </div>
+
+    <div class="order-item__content">
+      <div class="order-item__row">
+        <span class="order-item__label">Quantity</span>
+        <span class="order-item__value">{{ order.quantity | formattNumber:5 }}</span>
+      </div>
+      <div class="order-item__row">
+        <span class="order-item__label">Price</span>
+        <span class="order-item__value">€{{ order.price | formattNumber:5 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="orderForm" class="order-item__contenedor order-item__contenedor--buttons">
+    <div class="order-item__input-container">
+      <input
+        formControlName="quantity"
+        type="text"
+        class="order-item__input"
+        placeholder="0"
+        appDecimalValidator
+        [decimalSeparator]="','"
+        [min]="0"
+        [max]="order.quantity"
+        [maxIntegerDigits]="7"
+        [maxDecimalDigits]="5"
+        [allowDecimals]="true">
+      <button
+        type="button"
+        class="order-item__all-btn"
+        [ngClass]="{'order-item__all-btn--buy': isBuy, 'order-item__all-btn--sell': !isBuy}"
+        (click)="setMaxQuantity()">
+        ALL
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="order-item__execute-btn"
+      [ngClass]="{'order-item__execute-btn--sell': isBuy, 'order-item__execute-btn--buy': !isBuy}"
+      [disabled]="isButtonDisabled"
+      (click)="execute()">
+      {{ buttonLabel }}
+    </button>
+  </form>
+</div>

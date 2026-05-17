@@ -1,0 +1,139 @@
+.project-orders-modal {
+  background-color: #FBFBFE;
+}
+
+// ─── Transactions Section ─────────────────────────────────────────────────────
+
+.transactions {
+  background-color: #FBFBFE;
+  padding: .5rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+  }
+
+  &__loading,
+  &__empty {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    color: #6B7280;
+    font-size: 0.875rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__card {
+    background-color: #fff;
+    border-radius: 0.688rem;
+    padding: 1rem;
+    border: 1px solid #E8F2F8;
+  }
+
+  &__card-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__card-left {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  &__token-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+  }
+
+  &__token-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__date-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 1.5rem;
+  }
+
+  &__date,
+  &__time {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__token-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #000000;
+    margin: 0.125rem 0;
+  }
+
+  &__label {
+    font-size: 0.688rem;
+    color: #6B7280;
+    margin: 0;
+  }
+
+  &__card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.125rem;
+  }
+
+  &__value {
+    font-size: 0.688rem;
+    font-weight: 600;
+    color: #000;
+
+    &--total {
+      font-weight: 700;
+      color: #000;
+    }
+  }
+
+  &__type {
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+
+    &--buy  { color: #16a34a; }
+    &--sell { color: #EF0000; }
+  }
+}

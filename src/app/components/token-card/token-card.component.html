@@ -1,0 +1,65 @@
+<card class="!block !p-0 !overflow-hidden" (click)="viewProject()">
+  <div class="flex w-full rounded-2xl overflow-hidden bg-negro">
+    <!-- Panel izquierdo -->
+    <div class="flex-1 p-4 bg-white rounded-r-2xl shadow-[0.25rem_0_0.5rem_-0.25rem_rgba(0,0,0,0.1)] z-10">
+      <div class="flex items-start gap-3 mb-3">
+        <!-- Logo -->
+        <div class="w-[2.5rem] h-[2.5rem] rounded-xl border border-gray-300 flex items-center justify-center text-xs text-gray-400 font-semibold">
+          <img [src]="project.logo ? project.logo : 'https://placehold.co/40x40?text=logo'" class="w-full h-full object-cover rounded-xl">
+        </div>
+        <!-- Nombre y categoría -->
+        <div>
+          <h2 class="text-[1rem] text-[#000000] leading-snug">
+            {{ project.name }} ({{ project.initial }})
+          </h2>
+          <p class="text-[.7rem] text-[#6D747A] -mt-1">{{ project.category.name }}</p>
+        </div>
+      </div>
+
+      <!-- Detalles -->
+      <div class="space-y-1 text-sm text-gray-700 rounded-r-2xl">
+        <div class="flex justify-between">
+          <span class="text-[#414141] font-semibold">Token price</span>
+          <span class="text-negro font-bold">€ {{ project.metadataStages[0].tokenPrice | formattNumber }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#414141] font-semibold">Phase bonus</span>
+          <span class="text-negro font-bold">{{ project.metadataStages[0].bonusPercent | formattNumber }} %</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#414141] font-semibold">Invest from</span>
+          <span class="text-negro font-bold">€ {{ project.metadataStages[0].minimumPurchase * project.metadataStages[0].tokenPrice | formattNumber }}</span>
+        </div>
+        <app-countdown-phase [targetDate]="project.metadataStages[0].endDate"></app-countdown-phase>
+      </div>
+
+      <div *ngIf="buttons" class="flex flex-row justify-between gap-4 mt-[1rem]">
+        <button (click)="buyNow(); $event.stopPropagation()" class="w-full h-[2.3125rem] rounded-[1.1875rem] border border-solid border-[#1E9A00] bg-[#1E9A00] text-white">Buy now</button>
+        <button (click)="download(); $event.stopPropagation()" class="w-full h-[2.3125rem] rounded-[1.1875rem] border border-solid border-negro bg-[#E8F2F8] text-negro">Whitepaper</button>
+      </div>
+    </div>
+
+    <!-- Panel derecho (azul) -->
+    <div class="w-[5.625rem] bg-negro text-white flex flex-col items-center justify-center px-[0.75rem] py-[1rem] text-center rounded-l-none rounded-r-2xl">
+      <ion-icon name="business-outline" class="text-white text-[1.25rem] mb-[0.5rem]"></ion-icon>
+      <div class="text-[0.75rem] leading-snug">Monthly billing<br />shared</div>
+      <div class="text-[.8rem] font-bold mt-[0.25rem]">{{ project.sharePercentage | formattNumber }}%</div>
+    </div>
+  </div>
+</card>
+
+<ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false">
+  <ng-template>
+    <ion-content class="ion-padding" scroll-y="false">
+      <div *ngFor="let whitepaper of availableWhitepapers; let i = index"
+           (click)="handleDownload(whitepaper)"
+           class="cursor-pointer w-auto flex flex-row gap-2 justify-between items-center"
+           [ngClass]="{ 'mb-2': i !== availableWhitepapers.length - 1 }">
+
+        <img src="https://flagcdn.com/h20/{{ whitepaper.country | lowercase }}.png"
+             class="h-8 w-auto object-contain rounded-md">
+        <ion-icon name="cloud-download-outline" class="text-[1.5rem] text-vinotinto"></ion-icon>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-popover>

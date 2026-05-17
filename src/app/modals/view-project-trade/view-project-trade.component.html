@@ -1,0 +1,228 @@
+<app-header
+  [border]="true"
+  [backIcon]="true"
+  [modalDismiss]="true">
+</app-header>
+
+<ion-content>
+  <!-- Ion Refresher - Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="exchange">
+    <!-- TAB PRINCIPAL - Controla toda la vista -->
+    <app-tabs
+      [activeTab]="activeTab"
+      (tabChange)="onTabChange($event)">
+    </app-tabs>
+
+    <!-- ============================================ -->
+    <!-- TAB: PRICE -->
+    <!-- ============================================ -->
+    <ng-container *ngIf="activeTab === 'price'">
+      <app-token-card [project]="project"></app-token-card>
+
+      <!-- Sub-tabs para alternar entre open/closed dentro de price -->
+      <app-tabs-orders
+        [activeTab]="activeTabOrder"
+        (tabChange)="onTabChangeOrder($event)">
+      </app-tabs-orders>
+
+      <div class="orders-grid">
+        <!-- Títulos de columnas -->
+        <div class="orders-grid__header orders-grid__header--buy">
+          <span class="orders-grid__title orders-grid__title--buy">
+            Buy Orders
+          </span>
+        </div>
+        <div class="orders-grid__header orders-grid__header--sell">
+          <span class="orders-grid__title orders-grid__title--sell">
+            Sell Orders
+          </span>
+        </div>
+
+        <!-- Mensaje cuando no hay órdenes -->
+        <div class="orders-grid__empty" *ngIf="!hasOrders && !isLoading">
+          <p class="orders-grid__empty-text">No orders available for this project</p>
+        </div>
+
+        <!-- Columna Buy Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <!-- Si sub-tab es closed-orders -->
+            <app-order-item
+              *ngFor="let order of buyOrders"
+              [order]="order"
+              [isBuy]="true"
+              [hidden]="activeTabOrder !== 'closed-orders'">
+            </app-order-item>
+
+            <!-- Si sub-tab es open-orders -->
+            <app-open-order-item
+              *ngFor="let order of buyOrders"
+              [order]="order"
+              [isBuy]="true"
+              (executeOrder)="onExecuteOrder($event)"
+              [hidden]="activeTabOrder !== 'open-orders'">
+            </app-open-order-item>
+          </div>
+        </div>
+
+        <!-- Columna Sell Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <!-- Si sub-tab es closed-orders -->
+            <app-order-item
+              *ngFor="let order of sellOrders"
+              [order]="order"
+              [isBuy]="false"
+              [hidden]="activeTabOrder !== 'closed-orders'">
+            </app-order-item>
+
+            <!-- Si sub-tab es open-orders -->
+            <app-open-order-item
+              *ngFor="let order of sellOrders"
+              [order]="order"
+              [isBuy]="false"
+              (executeOrder)="onExecuteOrder($event)"
+              [hidden]="activeTabOrder !== 'open-orders'">
+            </app-open-order-item>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ============================================ -->
+    <!-- TAB: INFO -->
+    <!-- ============================================ -->
+    <ng-container *ngIf="activeTab === 'info'">
+      <app-token-card [project]="project"></app-token-card>
+    </ng-container>
+
+    <!-- ============================================ -->
+    <!-- TAB: OPEN ORDERS -->
+    <!-- ============================================ -->
+    <ng-container *ngIf="activeTab === 'open-orders'">
+      <div class="orders-grid">
+        <!-- Títulos de columnas -->
+        <div class="orders-grid__header orders-grid__header--buy">
+          <span class="orders-grid__title orders-grid__title--buy">
+            Buy Orders
+          </span>
+        </div>
+        <div class="orders-grid__header orders-grid__header--sell">
+          <span class="orders-grid__title orders-grid__title--sell">
+            Sell Orders
+          </span>
+        </div>
+
+        <!-- Mensaje cuando no hay órdenes -->
+        <div class="orders-grid__empty" *ngIf="!hasOrders && !isLoading">
+          <p class="orders-grid__empty-text">No open orders available for this project</p>
+        </div>
+
+        <!-- Columna Buy Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <app-open-order-item
+              *ngFor="let order of buyOrders"
+              [order]="order"
+              [isBuy]="true"
+              (executeOrder)="onExecuteOrder($event)">
+            </app-open-order-item>
+          </div>
+        </div>
+
+        <!-- Columna Sell Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <app-open-order-item
+              *ngFor="let order of sellOrders"
+              [order]="order"
+              [isBuy]="false"
+              (executeOrder)="onExecuteOrder($event)">
+            </app-open-order-item>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ============================================ -->
+    <!-- TAB: CLOSED ORDERS -->
+    <!-- ============================================ -->
+    <ng-container *ngIf="activeTab === 'closed-orders'">
+      <div class="orders-grid">
+        <!-- Títulos de columnas -->
+        <div class="orders-grid__header orders-grid__header--buy">
+          <span class="orders-grid__title orders-grid__title--buy">
+            Buy Orders
+          </span>
+        </div>
+        <div class="orders-grid__header orders-grid__header--sell">
+          <span class="orders-grid__title orders-grid__title--sell">
+            Sell Orders
+          </span>
+        </div>
+
+        <!-- Mensaje cuando no hay órdenes -->
+        <div class="orders-grid__empty" *ngIf="!hasOrders && !isLoading">
+          <p class="orders-grid__empty-text">No closed orders available for this project</p>
+        </div>
+
+        <!-- Columna Buy Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <app-order-item
+              *ngFor="let order of buyOrders"
+              [order]="order"
+              [isBuy]="true">
+            </app-order-item>
+          </div>
+        </div>
+
+        <!-- Columna Sell Orders -->
+        <div class="orders-grid__column" *ngIf="hasOrders">
+          <div class="orders-grid__list">
+            <app-order-item
+              *ngFor="let order of sellOrders"
+              [order]="order"
+              [isBuy]="false">
+            </app-order-item>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll
+      threshold="100px"
+      (ionInfinite)="onIonInfinite($event)"
+      [disabled]="!hasMoreOrders">
+      <ion-infinite-scroll-content
+        loadingSpinner="bubbles"
+        loadingText="Loading more orders...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="trade-actions">
+    <button
+      class="trade-actions__button trade-actions__button--buy"
+      (click)="onBuyClick()">
+      BUY
+    </button>
+    <button
+      class="trade-actions__button trade-actions__button--sell"
+      (click)="onSellClick()">
+      SELL
+    </button>
+  </div>
+</ion-footer>

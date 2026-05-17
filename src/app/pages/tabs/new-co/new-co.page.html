@@ -1,0 +1,63 @@
+<app-header [profile]="true" [community]="true"></app-header>
+<ion-content class="relative">
+  <div class="fixed z-10 flex flex-col bg-[#FBFBFE] w-full p-[1.5rem] gap-2">
+    <label class="text-negro font-semibold text-[1.125rem]">New Co</label>
+
+    <ion-input
+      [ngModel]="filterList.name"
+      (ngModelChange)="updateFilter('name', $event)"
+      class="px-[1rem] bg-[#EEF3FC] w-full h-[3.125rem] rounded-[.625rem]"
+      placeholder="Search token"
+    >
+      <ion-icon class="pl-[1rem] text-vinotinto text-[1.2rem]" slot="start" name="search-outline" aria-hidden="true"></ion-icon>
+      <ion-button fill="clear" slot="end" (click)="clearFilters()">
+        <ion-icon class="text-rojo text-[1.2rem]" slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-input>
+
+    <div class="w-full flex flex-row justify-between items-center">
+      <ion-select
+        interface="popover"
+        placeholder="token type"
+        class="bg-[#EEF3FC] font-semibold w-[40%] lowercase h-[2rem] rounded-[.3125rem] text-negro px-[.5rem]"
+        toggleIcon="caret-down-outline"
+        [ngModel]="filterList.type_id"
+        (ngModelChange)="updateFilter('type_id', $event)"
+      >
+        <ion-select-option class="lowercase" *ngFor="let type of types" [value]="type.name">
+          {{type.name}}
+        </ion-select-option>
+      </ion-select>
+
+      <ion-select
+        interface="popover"
+        placeholder="category"
+        class="bg-[#EEF3FC] font-semibold lowercase w-[40%] h-[2rem] rounded-[.3125rem] text-negro px-[.5rem]"
+        toggleIcon="caret-down-outline"
+        [ngModel]="filterList.category_id"
+        (ngModelChange)="updateFilter('category_id', $event)"
+      >
+        <ion-select-option class="lowercase" *ngFor="let category of categories" [value]="category.id">
+          {{category.name}}
+        </ion-select-option>
+      </ion-select>
+
+    </div>
+
+  </div>
+
+  <section class="w-full px-[1.5rem] mt-[11.5rem] flex flex-col gap-2 !z-0 relative">
+    <app-list-projects-stages
+      [filterList]="filterList"
+      [allProjectsStages]="allProjectsStages"
+      [buttons]="true"
+      [showAllProjects]="true">
+    </app-list-projects-stages>
+  </section>
+
+  <ion-infinite-scroll (ionInfinite)="loadMore($event)" threshold="100px" [disabled]="!hasMore">
+    <ion-infinite-scroll-content loadingSpinner="dots">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>

@@ -1,0 +1,182 @@
+<!-- your-orders.component.html -->
+<div class="your-orders">
+  <!-- Refresher -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Header -->
+  <div class="your-orders__header">
+    <h1 class="your-orders__title">Your orders</h1>
+    <div class="your-orders__filters" *ngIf="selectedStatus === 'all'">
+      <button
+        class="your-orders__filter"
+        [class.your-orders__filter--active]="selectedFilter === 'all'"
+        (click)="selectFilter('all')">
+        ALL
+      </button>
+      <button
+        class="your-orders__filter"
+        [class.your-orders__filter--active]="selectedFilter === 'buy'"
+        (click)="selectFilter('buy')">
+        BUY
+      </button>
+      <button
+        class="your-orders__filter"
+        [class.your-orders__filter--active]="selectedFilter === 'sell'"
+        (click)="selectFilter('sell')">
+        SELL
+      </button>
+    </div>
+  </div>
+
+  <!-- Status Tabs -->
+  <div class="your-orders__status-tabs">
+    <button
+      class="your-orders__status-tab"
+      [class.your-orders__status-tab--active]="selectedStatus === 'all'"
+      (click)="selectStatus('all')">
+      All orders
+    </button>
+    <button
+      class="your-orders__status-tab"
+      [class.your-orders__status-tab--active]="selectedStatus === 'active'"
+      (click)="selectStatus('active')">
+      Active
+    </button>
+    <button
+      class="your-orders__status-tab"
+      [class.your-orders__status-tab--active]="selectedStatus === 'partial'"
+      (click)="selectStatus('partial')">
+      Partial
+    </button>
+    <button
+      class="your-orders__status-tab"
+      [class.your-orders__status-tab--active]="selectedStatus === 'cancel'"
+      (click)="selectStatus('cancel')">
+      Canceled
+    </button>
+    <button
+      class="your-orders__status-tab"
+      [class.your-orders__status-tab--active]="selectedStatus === 'completed'"
+      (click)="selectStatus('completed')">
+      Completed
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="your-orders__loading" *ngIf="isLoading && orders.length === 0">
+    <p>Loading orders...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="your-orders__empty" *ngIf="!isLoading && orders.length === 0">
+    <p>No orders found</p>
+  </div>
+
+  <!-- Orders List -->
+  <div class="your-orders__list" *ngIf="orders.length > 0">
+    <div class="your-orders__card" *ngFor="let order of filteredOrders">
+      <!-- Card Header -->
+      <div class="your-orders__card-header">
+        <div class="your-orders__card-left">
+          <div class="your-orders__token-icon">
+            <img
+              *ngIf="order.projectLogo"
+              [src]="order.projectLogo"
+              [alt]="order.tokenName"
+              class="your-orders__token-logo"
+              (error)="onImageError($event)">
+            <svg
+              *ngIf="!order.projectLogo"
+              width="100%"
+              height="100%"
+              viewBox="0 0 48 48"
+              fill="none">
+              <circle cx="24" cy="24" r="24" fill="#6B8E23"/>
+              <text
+                x="50%"
+                y="50%"
+                text-anchor="middle"
+                dy=".3em"
+                fill="white"
+                font-size="16"
+                font-weight="bold">
+                {{ order.tokenSymbol.charAt(0) }}
+              </text>
+            </svg>
+          </div>
+          <div class="your-orders__card-info">
+            <div class="your-orders__card-date-row">
+              <span class="your-orders__card-date">{{ order.date }}</span>
+              <span class="your-orders__card-time">{{ order.time }}</span>
+              <span
+                class="your-orders__card-type"
+                [class.your-orders__card-type--buy]="order.type === 'buy'"
+                [class.your-orders__card-type--sell]="order.type === 'sell'">
+                {{ order.type | uppercase }}
+              </span>
+            </div>
+            <h3 class="your-orders__card-title">
+              {{ order.tokenName }} ({{ order.tokenSymbol }})
+            </h3>
+            <p class="your-orders__card-label">{{ order.orderAmount }}</p>
+            <p class="your-orders__card-label">{{ order.priceLabel }}</p>
+            <p class="your-orders__card-value">order value</p>
+          </div>
+        </div>
+
+        <div class="your-orders__card-right">
+          <button
+            [disabled]="order.status === 'cancel' || order.status === 'completed'"
+            class="your-orders__delete-btn"
+            (click)="deleteOrder(order)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+
+          <div class="your-orders__status-group">
+            <span
+              class="your-orders__status"
+              [class.your-orders__status--active]="order.status === 'active'"
+              [class.your-orders__status--partial]="order.status === 'partial'"
+              [class.your-orders__status--completed]="order.status === 'completed'"
+              [class.your-orders__status--cancel]="order.status === 'cancel'">
+              {{ order.status }}
+            </span>
+            <span
+              class="your-orders__progress"
+              [class.your-orders__progress--buy]="order.type === 'buy'"
+              [class.your-orders__progress--sell]="order.type === 'sell'">
+              {{ order.progress }}
+            </span>
+          </div>
+
+          <span
+            class="your-orders__price"
+            [class.your-orders__price--buy]="order.type === 'buy'"
+            [class.your-orders__price--sell]="order.type === 'sell'">
+            {{ order.price }}
+          </span>
+
+          <span class="your-orders__order-value">{{ order.orderValue }}</span>
+
+          <div class="your-orders__completed-date" *ngIf="order.completedDate">
+            <span>{{ order.completedDate }}</span>
+            <span>{{ order.completedTime }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll
+    threshold="100px"
+    (ionInfinite)="onIonInfinite($event)"
+    [disabled]="!hasMoreData">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Loading more orders...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</div>

@@ -1,0 +1,40 @@
+<div class="content-container">
+  @for (section of sections; track $index) {
+    <div class="section mb-6">
+      @if (section.img) {
+        <div class="mb-4">
+          <img
+          [src]="section.img"
+          [alt]="section.title"
+          class="w-full h-[14.4375rem] object-cover rounded-[1rem]"
+          />
+        </div>
+      }
+      @switch (level) {
+        @case (1) {
+          <h1 class="text-2xl font-bold mb-3 text-negro">{{ section.title }}</h1>
+        }
+        @case (2) {
+          <h2 class="text-xl font-semibold mb-2 text-negro">{{ section.title }}</h2>
+        }
+        @case (3) {
+          <h3 class="text-lg font-semibold mb-2 text-negro">{{ section.title }}</h3>
+        }
+        @default {
+          <h4 class="text-base font-medium mb-2 text-negro">{{ section.title }}</h4>
+        }
+      }
+      @if (section.parrafo) {
+        <p class="text-base text-negro leading-relaxed mb-4">
+          {{ section.parrafo }}
+        </p>
+      }
+      @if (section.sections && section.sections.length > 0) {
+        <app-content-renderer
+          [sections]="section.sections"
+          [level]="level + 1">
+        </app-content-renderer>
+      }
+    </div>
+  }
+</div>

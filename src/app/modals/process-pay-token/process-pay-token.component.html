@@ -1,0 +1,101 @@
+<ion-content>
+  <div
+    class="w-full h-full p-[1.25rem] flex flex-col items-center justify-center gap-[1rem]"
+  >
+    <label class="font-bold text-[1.125rem]">Payment</label>
+
+    <div
+      class="flex flex-col justify-center items-center rounded-[1.0625rem] w-[14.3125rem] h-[6.8125rem] bg-blanco border border-solid border-verde"
+    >
+      <label class="font-light text-[0.875rem]">Total to be paid</label>
+      <label class="font-bold text-[1.125rem]"
+        >{{ totalPrice | formattNumber }} €/ATM</label
+      >
+    </div>
+
+    <label class="font-bold text-[1.125rem]">Pay with</label>
+
+    <div
+      (click)="typePaymentMethod = TypePayment.ATM"
+      [ngClass]="{
+        '!border-vinotinto': (typePaymentMethod === TypePayment.ATM && !buyNik),
+        '!border-negro': (typePaymentMethod === TypePayment.ATM && buyNik),
+      }"
+      class="flex flex-row items-center gap-4 w-full p-[.875rem] border border-solid border-[#E8F2F8] bg-blanco rounded-[1.25rem] shadow-md relative"
+    >
+      <div
+        class="w-[4rem] h-[4rem] rounded-[0.3125rem] shadow-md flex items-center justify-center"
+      >
+        <label class="font-bold text-black text-[1.2rem]">ATM</label>
+      </div>
+      <div class="flex flex-col justify-between">
+        <label class="font-normal text-[0.8125rem]">ATM</label>
+        <label class="font-normal text-[0.6875rem]">Available</label>
+        <label
+          class="font-bold text-[1.125rem] flex justify-center items-center"
+          [ngClass]="{
+            'text-vinotinto': !buyNik,
+            'text-negro': buyNik
+          }"
+        >
+          {{ showSaldoAtm ? (walletAtm.balance! | formattNumber) : "*****" }}
+          &nbsp;<span class="!text-[0.625rem] !font-normal">€/ATM</span>&nbsp;
+          <ion-icon
+            [name]="showSaldoAtm ? 'eye-outline' : 'eye-off-outline'"
+            (click)="toggleSaldoAtm()"
+          ></ion-icon>
+        </label>
+        <ion-icon
+          *ngIf="typePaymentMethod === TypePayment.ATM"
+          class="text-verde w-[1.6875rem] h-[1.6875rem] absolute bottom-4 right-4"
+          name="checkbox"
+        >
+        </ion-icon>
+      </div>
+    </div>
+
+    <div
+      (click)="typePaymentMethod = TypePayment.WIRE_TRANSFER"
+      [ngClass]="{
+        '!border-vinotinto': (typePaymentMethod === TypePayment.WIRE_TRANSFER && !buyNik),
+        '!border-negro': (typePaymentMethod === TypePayment.WIRE_TRANSFER && buyNik),
+      }"
+      class="flex flex-row items-center gap-4 w-full p-[.875rem] border border-solid border-[#E8F2F8] bg-blanco rounded-[1.25rem] shadow-md relative"
+    >
+      <div
+        class="w-[4rem] h-[4rem] rounded-[0.3125rem] shadow-md flex items-center justify-center"
+      >
+        <ion-icon
+          name="unika-museum"
+          class="w-[2.25rem] h-[2.25rem] text-black"
+        ></ion-icon>
+      </div>
+      <label class="font-normal text-[0.8125rem]">Wire transfer</label>
+      <ion-icon
+        *ngIf="typePaymentMethod === TypePayment.WIRE_TRANSFER"
+        class="text-verde rounded-[] w-[1.6875rem] h-[1.6875rem] absolute bottom-4 right-4"
+        name="checkbox"
+      >
+      </ion-icon>
+    </div>
+
+    <div class="w-full flex flex-row gap-4">
+      <button
+        (click)="cancel()"
+        class="w-full h-[3.3125rem] rounded-[1.6875rem] font-bold text-rojo"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="payNow()"
+        class="w-full h-[3.3125rem] rounded-[1.6875rem] font-bold text-blanco"
+        [ngClass]="{
+          'bg-vinotinto': !buyNik,
+          'bg-negro': buyNik
+        }"
+      >
+        Pay now
+      </button>
+    </div>
+  </div>
+</ion-content>

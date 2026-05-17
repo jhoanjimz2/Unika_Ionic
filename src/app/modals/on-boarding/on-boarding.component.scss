@@ -1,0 +1,58 @@
+.image-logo {
+  width: 14.5rem;
+  height: auto;
+  margin: auto;
+}
+.title {
+  font-weight: 600;
+  font-size: 1.375rem;
+  color: black;
+  text-align: center;
+}
+.sub-title {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: black;
+  text-align: center;
+}
+button {
+  width: 100%;
+  height: 3.201rem;
+  border-radius: 1.75rem;
+  font-size: 1rem;
+}
+.button-back-salta {
+  width: auto !important;
+  color: var(--color-vinotinto);
+  font-size: 1.2rem;
+  font-weight: bold;
+  ion-icon {
+    font-size: 2rem;
+  }
+}
+.button-one {
+  color: var(--color-blanco);
+  background: var(--color-vinotinto);
+  border: 0.063rem solid var(--color-vinotinto);
+}
+.button-two {
+  color: var(--color-vinotinto) ;
+  background: var(--color-blanco);
+  border: 0.063rem solid var(--color-vinotinto);
+}
+
+
+swiper-container {
+  margin: 0 !important;
+  margin-top: 1.875rem;
+}
+.pagination-swiper-line {
+  --swiper-pagination-bullet-width: 0.688rem;
+  --swiper-pagination-bullet-border-radius: 3.125rem;
+  --swiper-pagination-bullet-height: 0.688rem;
+  --swiper-pagination-color: var(--color-vinotinto);
+  --swiper-navigation-color: transparent;
+}
+.animate__animated.animate__bounce {
+  --animate-duration: 2s;
+}

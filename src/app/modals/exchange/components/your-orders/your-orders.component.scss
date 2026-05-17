@@ -1,0 +1,267 @@
+// your-orders.component.scss
+.your-orders {
+  background-color: #FBFBFE;
+  padding: .5rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+  }
+
+  &__filters {
+    display: flex;
+    gap: 1rem;
+  }
+
+  &__filter {
+    background: none;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    transition: all 0.2s;
+
+    &--active {
+      color: #000;
+      font-weight: 700;
+    }
+  }
+
+  &__status-tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  &__status-tab {
+    background-color: #E5E7EB;
+    border: none;
+    border-radius: .5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6B7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 1.875rem;
+    width: 4.938rem;
+    &--active {
+      background-color: #000;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__card {
+    background-color: #fff;
+    border-radius: 0.688rem;
+    padding: 1rem;
+    border: 1px solid #E8F2F8;
+  }
+
+  &__card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__card-left {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  &__token-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+  }
+
+  &__token-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  &__card-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-date-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 1.5rem;
+  }
+
+  &__card-date {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__card-time {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__card-type {
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+
+    &--buy {
+      color: #16a34a;
+    }
+
+    &--sell {
+      color: #EF0000;
+    }
+  }
+
+  &__card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  &__card-label {
+    font-size: 0.688rem;
+    color: #6B7280;
+  }
+
+  &__card-value {
+    font-size: 0.688rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  &__card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 1.5rem;
+    height: 1.5rem;
+
+    &:hover:not(:disabled) {
+      opacity: 0.7;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    ion-icon {
+      font-size: 1.5rem;
+      color: #EE3D51;
+    }
+  }
+
+  &__status-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+  }
+
+  &__status {
+    font-size: 0.688rem;
+    font-weight: 600;
+    font-style: italic;
+
+    &--active {
+      color: #000;
+    }
+
+    &--partial {
+      color: #000;
+    }
+
+    &--completed {
+      color: #000;
+    }
+  }
+
+  &__progress {
+    font-size: 0.688rem;
+    font-weight: 700;
+    &--active {
+      color: #EF0000;
+    }
+    &--partial {
+      color: #F59E0B;
+    }
+    &--completed {
+      color: #16a34a;
+    }
+    &--buy {
+      color: #16a34a;
+    }
+
+    &--sell {
+      color: #EF0000;
+    }
+  }
+
+  &__price {
+    font-size: 0.688rem;
+    font-weight: 600;
+    color: #000;
+    &--buy {
+      color: #16a34a;
+    }
+
+    &--sell {
+      color: #EF0000;
+    }
+  }
+
+  &__order-value {
+    font-size: 0.688rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  &__completed-date {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.688rem;
+    font-weight: 600;
+    color: #000;
+  }
+}

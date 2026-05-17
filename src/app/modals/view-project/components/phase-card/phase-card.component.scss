@@ -1,0 +1,77 @@
+.phase-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.corner-ribbon {
+  position: absolute;
+  top: 12px;
+  left: -35px;
+  width: 130px;
+  padding: 4px 0;
+  text-align: center;
+  transform: rotate(-45deg);
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  span {
+    color: white;
+    font-weight: bold;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.badge-closed {
+  background-color: #6b7280;
+}
+
+.badge-current {
+  background-color: #22c55e;
+}
+
+.badge-next {
+  background-color: #dc2626;
+}
+
+.title {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #000;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  ion-icon {
+    font-size: 1.25rem;
+  }
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

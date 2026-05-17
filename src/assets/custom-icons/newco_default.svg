@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="14" height="15" viewBox="0 0 14 15">
+  <defs>
+    <clipPath id="clip-new_co_default">
+      <rect width="14" height="15"/>
+    </clipPath>
+  </defs>
+  <g id="new_co_default" data-name="new co default" clip-path="url(#clip-new_co_default)">
+    <g id="Component_111" data-name="Component 111" transform="translate(1 1.401)">
+      <path id="Path_232" data-name="Path 232" d="M6.5,3l-2,2.509V14.29a1.3,1.3,0,0,0,1.333,1.254h9.332A1.3,1.3,0,0,0,16.5,14.29V5.509L14.5,3Z" transform="translate(-4.471 -3)" fill="none" stroke="#6c757d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_233" data-name="Path 233" d="M4.5,9h12" transform="translate(-4.5 -6.491)" fill="none" stroke="#6c757d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_234" data-name="Path 234" d="M16.8,15A2.4,2.4,0,0,1,12,15" transform="translate(-8.412 -9.928)" fill="none" stroke="#6c757d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

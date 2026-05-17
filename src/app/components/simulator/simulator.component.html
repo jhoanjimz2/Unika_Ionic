@@ -1,0 +1,67 @@
+<div class="gap-2 flex flex-col justify-center items-center rounded-[1.0625rem] w-full bg-blanco p-[1.25rem] border border-solid border-[#E8F2F8]">
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">{{ project?.initial }} available</label>
+    <label class="subtitle">{{ project?.tokensAvailable }}</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-center gap-2">
+    <div class="px-[2rem] bg-[#EEF3FC] h-[3.125rem] rounded-[.625rem] flex justify-center items-center">
+      <label class="text-vinotinto text-[.875rem] font-bold">{{ project?.initial }}</label>
+    </div>
+    <ion-input
+      class="bg-[#EEF3FC] !text-vinotinto font-bold w-full h-[3.125rem] rounded-[.625rem]"
+      [(ngModel)]="quantity"
+      (input)="setQuantity()"
+      appDecimalValidator [decimalSeparator]="','" [min]="0" [max]="9999999.99" [maxIntegerDigits]="7" [allowDecimals]="true"
+      placeholder="Insert quantity">
+      <ion-button fill="clear" slot="end">
+        <ion-icon class="text-verde text-[1.2rem]" slot="icon-only" name="unika-check-input" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-input>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">{{ project?.initial }} to purchase</label>
+    <label class="subtitle">{{ parsedQuantity }}</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">Phase bonus</label>
+    <label class="subtitle">{{ project?.metadataStages?.[0]?.bonusPercent }}%</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">Bonus tokens</label>
+    <label class="subtitle">{{ bonusTokens }}</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">Bonus cashback  €</label>
+    <label class="subtitle">{{ prBonus | formattNumber }}</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="title">Total tokens you receive</label>
+    <label class="subtitle">{{ totalTokensWithBonus }}</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between mt-4">
+    <label class="title">Total Tokens</label>
+    <label class="title">Total Purchase</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between">
+    <label class="text-vinotinto font-bold text-[1.125rem]">{{ totalTokensWithBonus | formattNumber:5 }}</label>
+    <label class="text-negro font-semibold text-[1.125rem]">{{ totalPrice | formattNumber }} €/ATM</label>
+  </div>
+
+  <div class="w-full flex flex-row items-center justify-between mt-4">
+    <div class="flex flex-col justify-center items-start">
+      <label class="text-[0.875rem] text-vinotinto font-semibold">{{ totalPrice | formattNumber }} €/ATM</label>
+      <label class="text-[0.875rem] text-gris font-semibold">1 ATM = 1 €</label>
+    </div>
+    <button [disabled]="parsedQuantity < project!.metadataStages[0]!.minimumPurchase" (click)="clickProcessPayToken()" class="w-[10.125rem] h-[3rem] bg-verde rounded-[1.5rem] text-blanco disabled:opacity-50 disabled:cursor-not-allowed">Buy now</button>
+  </div>
+
+</div>

@@ -1,0 +1,120 @@
+.card-grafic {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  margin: 24px auto;
+}
+
+.donut-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.total-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.total-value {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.distribution-list {
+  margin-top: 24px;
+}
+
+.distribution-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.color-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.label-text {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.values-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.percentage {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  min-width: 45px;
+  text-align: right;
+}
+
+.amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  min-width: 70px;
+  text-align: right;
+}
+
+@media (max-width: 576px) {
+  .card-grafic {
+    padding: 16px;
+  }
+
+  .chart-container {
+    max-width: 240px;
+  }
+
+  .values-section {
+    gap: 16px;
+  }
+
+  .percentage {
+    min-width: 40px;
+    font-size: 15px;
+  }
+
+  .amount {
+    min-width: 60px;
+    font-size: 15px;
+  }
+}

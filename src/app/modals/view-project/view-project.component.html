@@ -1,0 +1,77 @@
+<app-header
+  [border]="false"
+  [backIcon]="true"
+  [modalDismiss]="true"
+></app-header>
+
+<ion-content>
+    <div class="p-4 pb-0">
+        <img
+        class="w-full h-[14.4375rem] object-cover rounded-[1rem]"
+        [src]="project?.image ? project?.image : 'https://placehold.co/231x231?text=placehold'"
+        alt="Project image"
+      >
+
+      <div class="mt-[0.6875rem] flex flex-row gap-2 items-center justify-start">
+        <img
+          class="w-[2.875rem] h-[2.875rem] object-cover rounded-full border border-solid border-vinotinto"
+          [src]="project?.logo ? project?.logo : 'https://placehold.co/41x41?text=placehold'"
+          alt="Project logo"
+        >
+        <div class="flex flex-col items-start justify-center">
+          <span class="text-[1.125rem] font-bold">{{ project?.name | titlecase}}</span>
+          <span class="text-[0.75rem] italic">{{ project?.category?.name | titlecase}}</span>
+        </div>
+      </div>
+
+      <app-bar-select
+        class="block mt-[0.6875rem]"
+        [selectedOption]="option"
+        (optionSelected)="optionSelected($event)"
+      ></app-bar-select>
+    </div>
+
+    @switch (option) {
+      @case ('info') {
+        <app-content-renderer
+          class="block mt-[0.6875rem] px-4"
+          [sections]="project?.metadataInformationGeneral"
+        ></app-content-renderer>
+      }
+      @case ('project') {
+        <app-content-renderer-slide
+          class="block mt-[0.6875rem] px-4"
+          [sections]="project?.metadataInformation"
+        ></app-content-renderer-slide>
+      }
+      @case ('finance') {
+        <app-finance
+          [project]="project"
+          class="block mt-[0.6875rem]"
+        ></app-finance>
+      }
+      @case ('earning') {
+        <app-simulator
+          class="block mt-[1.5625rem] px-4"
+          [project]="project"
+          [quantity]="quantity"
+          (processPayToken)="processPayToken()"
+        ></app-simulator>
+      }
+      @case ('purchases') {
+        <h1 class="px-4 font-bold text-[1rem] text-grisOscuro mt-[1.5rem] mb-4">Purchase history</h1>
+        @for (purchase of purchases; track $index) {
+          <app-purchase
+            class="block px-4"
+            [purchase]="purchase"
+          ></app-purchase>
+        }
+      }
+    }
+
+  <app-footer-actions
+    class="block w-full fixed bottom-0 left-0 z-50"
+    (simulate)="optionSelected($event)"
+  ></app-footer-actions>
+
+</ion-content>

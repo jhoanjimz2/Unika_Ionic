@@ -1,0 +1,131 @@
+<app-header [profile]="true" [community]="true"></app-header>
+<ion-content>
+  <section class="w-full px-[1.5rem]">
+    <div class="text-center text-lg font-semibold text-[#3C3C3C] mb-4">
+      Monthly token earning
+    </div>
+
+    <div class="flex items-center gap-2 mb-3">
+      <ion-select
+        interface="popover"
+        placeholder="Año"
+        class="text-sm"
+        toggleIcon="caret-down-outline"
+        name="selectedYear"
+        [(ngModel)]="selectedYear"
+        (ionChange)="cargarData()">
+        <ion-select-option *ngFor="let year of years" [value]="year">
+          {{ year }}
+        </ion-select-option>
+      </ion-select>
+
+      <div class="flex overflow-auto gap-2 text-sm font-medium text-[#6D6D6D] scrollbar-hide">
+        <button
+          *ngFor="let month of months"
+          (click)="selectMonth(month)"
+          [ngClass]="{
+            'bg-vinotinto text-white': selectedMonth === month,
+            'text-[#6D6D6D]': selectedMonth !== month
+          }"
+          class="px-3 py-1 rounded-lg whitespace-nowrap transition-colors duration-200">
+          {{ month }}
+        </button>
+      </div>
+    </div>
+
+    <hr class="mb-4" />
+
+  <div class="flex flex-col bg-[#FBFBFE] w-full gap-2 pb-3">
+    <ion-input
+      [ngModel]="filterList.name"
+      (ngModelChange)="updateFilter('name', $event)"
+      class="px-[1rem] bg-[#EEF3FC] w-full h-[3.125rem] rounded-[.625rem]"
+      placeholder="Search token"
+    >
+      <ion-icon class="pl-[1rem] text-vinotinto text-[1.2rem]" slot="start" name="search-outline" aria-hidden="true"></ion-icon>
+      <ion-button fill="clear" slot="end" (click)="clearFilters()">
+        <ion-icon class="text-rojo text-[1.2rem]" slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-input>
+    <div class="w-full flex flex-row justify-between items-center">
+      <ion-select
+        interface="popover"
+        placeholder="token type"
+        class="bg-[#EEF3FC] font-semibold w-[40%] lowercase h-[2rem] rounded-[.3125rem] text-negro px-[.5rem]"
+        toggleIcon="caret-down-outline"
+        [ngModel]="filterList.type_id"
+        (ngModelChange)="updateFilter('type_id', $event)"
+      >
+        <ion-select-option class="lowercase" *ngFor="let type of types" [value]="type.name">
+          {{type.name}}
+        </ion-select-option>
+      </ion-select>
+
+      <ion-select
+        interface="popover"
+        placeholder="category"
+        class="bg-[#EEF3FC] font-semibold lowercase w-[40%] h-[2rem] rounded-[.3125rem] text-negro px-[.5rem]"
+        toggleIcon="caret-down-outline"
+        [ngModel]="filterList.category_id"
+        (ngModelChange)="updateFilter('category_id', $event)"
+      >
+        <ion-select-option class="lowercase" *ngFor="let category of categories" [value]="category.id">
+          {{category.name}}
+        </ion-select-option>
+      </ion-select>
+
+    </div>
+
+  </div>
+
+
+    <ng-container *ngIf="allProjects.length > 0; else noData">
+      <card
+        (click)="viewProject(project)"
+        *ngFor="let project of allProjects | filterProjects:filterList"
+        class="!shadow-none !border !border-solid border-[#E8F2F8] !rounded-[.7rem] p-0 !grid-cols-7 gap-3 mb-[1rem] !pb-4 !pt-3">
+        <div class="col-span-1">
+          <img [src]="project.logo || `https://placehold.co/40x40?text=${project.name}`" class="w-full aspect-square rounded-full object-cover shadow-sm" />
+        </div>
+        <div class="col-span-6">
+          <div class="flex flex-row items-center justify-between">
+            <span class="font-medium text-black">{{ project.name }}</span>
+            <span class="font-medium text-black">{{ project.amount | formattNumber:0 }}</span>
+          </div>
+          <div class="flex flex-row items-center justify-between">
+            <span class="font-medium text-sm text-[#6D6D6D]">Monthly billing</span>
+            <span class="font-medium text-sm text-[#319E64]">€ {{ project.monthlyBilling | formattNumber:5 }}</span>
+          </div>
+          <div class="grid grid-cols-4">
+            <span class="col-span-1 font-medium text-sm text-[#6D6D6D]">% shared</span>
+            <span class="col-span-1 font-medium text-sm text-[#000000]">{{ project.sharePercentage }}%</span>
+            <span class="col-span-2 font-medium text-sm text-[#319E64] text-end">€ {{ project.shared | formattNumber}}</span>
+          </div>
+          <div class="flex flex-row items-center justify-between">
+            <span class="font-medium text-sm text-[#6D6D6D]">€/token</span>
+            <span class="font-medium text-sm text-[#319E64]">{{ project.tokenEur | formattNumber }}</span>
+          </div>
+          <div class="flex flex-row items-center justify-between">
+            <span class="font-medium text-sm text-[#6D6D6D]">your token</span>
+            <span class="font-medium text-sm text-[#319E64] text-end">{{ project.yourToken }}</span>
+          </div>
+          <div class="flex flex-row items-center justify-between">
+            <span class="font-bold text-vinotinto">your earning</span>
+            <span class="font-bold text-[#1E9A00]">€/ATM {{ project.yourEarning | formattNumber }}</span>
+          </div>
+        </div>
+      </card>
+    </ng-container>
+
+    <ng-template #noData>
+      <div class="text-center text-gray-400 mt-10">Non ci sono progetti disponibili</div>
+    </ng-template>
+
+  </section>
+
+  <ion-infinite-scroll (ionInfinite)="loadMore($event)" threshold="100px" [disabled]="!hasMore">
+    <ion-infinite-scroll-content loadingSpinner="dots">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
